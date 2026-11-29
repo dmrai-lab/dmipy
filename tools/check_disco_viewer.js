@@ -2,7 +2,7 @@
 // Run the DiSCo virtual-scanner page's script headlessly against its generated data (docs/studio/disco_data/):
 // it loads without a console error; every pulse x b-value draws its strands and its three slices at several angles;
 // the spherical b-tensor's images are identical at every angle; a linear acquisition's images differ between 0 and
-// 90 degrees and repeat at 180 within one quantisation step; and the page's decoded values match voxels read
+// 90 degrees, the linear ones repeat at 180 within one quantisation step (planar: period 360); and the page's decoded values match voxels read
 // straight from frames.npz by tools/gen_disco_viewer.py (check.json), to half a quantisation step. A second run
 // fakes a delivery that leaves one setting out (an OGSE beyond the scanner's gradient, listed under
 // outside_envelope) and gives one class a true b off its shell: the switch greys the setting out, the limits panel
@@ -129,8 +129,11 @@ async function load(mutate) {
     let d180 = 0; for (const s of SL) { const A = D.slice(acq, b, 0, s), B = D.slice(acq, b, a180, s);
       for (let i = 0; i < A.length; i++) { if ((A[i] === 0) !== (B[i] === 0)) d180 = Infinity; else d180 = Math.max(d180, Math.abs(A[i] - B[i])); } }
     if (!(d90 > 8)) fail(`${acq} b${b}: 0° and 90° look the same (max pixel diff ${d90})`);
-    if (!(d180 <= 1)) fail(`${acq} b${b}: 180° does not repeat 0° (max ${d180} quanta)`);
-    if (d90 > 8 && d180 <= 1) pass(`${acq} b${b}: 0° vs 90° max pixel diff ${d90}; 0° vs 180° max ${d180} quantum`);
+    // only the one-direction (linear) encodings must repeat at the half turn; the planar series has period 360°
+    // in the real frames (the lead, 29 Nov 2026), so it is not held to it, and no frame is ever mirrored or reused
+    const half = acq !== 'planar';
+    if (half && !(d180 <= 1)) fail(`${acq} b${b}: 180° does not repeat 0° (max ${d180} quanta)`);
+    if (d90 > 8 && (!half || d180 <= 1)) pass(`${acq} b${b}: 0° vs 90° max pixel diff ${d90}; 0° vs 180° max ${d180} quantum`);
   }
   // 6. decoded values against the npz
   let e = 0, worst = null;
