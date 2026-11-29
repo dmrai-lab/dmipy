@@ -21,7 +21,7 @@ import sys
 import numpy as np
 
 from dmipy_replay import RFSchedule
-from dmipy_replay.replay.bloch import replay_bloch
+from dmipy_replay.replay.bloch import _bloch_timeline, replay_bloch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "..", "docs", "studio", "bloch_pedagogy.html")
@@ -56,8 +56,11 @@ def engine(G, run, r, dt_traj, T2, T1, comps, relax):
                        axis_deg=float(np.degrees(e["axis_rad"])), duration_s=e["nsub"] * dt, offset_hz=0.0,
                        label="Mz→Mxy" if k == 0 else "refocus"))
     rf = RFSchedule.from_dicts(rf)
-    kw = dict(comp_traj=np.broadcast_to(comps[:, None], r.shape[:2]).copy(),
-              T2_per_comp=np.array(T2), T1_per_comp=np.array(T1)) if relax else {}
+    # the occupancy is per PIECE of the walk (the block grid cut at every RF instant); a spin of the page never
+    # leaves its compartment, so every piece's occupancy is its label, one-hot
+    n_p = len(_bloch_timeline(rf, r.shape[1], dt_traj)[0]) - 1
+    occ = np.broadcast_to(np.eye(len(T2))[comps][:, None, :], (r.shape[0], n_p, len(T2))).copy()
+    kw = dict(comp_traj=occ, T2_per_comp=np.array(T2), T1_per_comp=np.array(T1)) if relax else {}
     walkers, _ = replay_bloch(r, dt_traj, G[None], dt, rf, return_walker_signals=True, **kw)
     return np.asarray(walkers)                                       # (3, n_w): Mx, My, Mz per walker at the end
 
