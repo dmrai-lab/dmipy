@@ -6,14 +6,14 @@
    "b": 1000,
    "angle_index": 17,
    "slice": "xz",
-   "row": 28,
-   "col": 4,
+   "row": 27,
+   "col": 29,
    "voxel_zyx": [
-    28,
+    27,
     20,
-    4
+    29
    ],
-   "value": 0.4163720905780792
+   "value": 0.5464097261428833
   },
   {
    "acq": "pgse",
@@ -21,27 +21,27 @@
    "angle_index": 34,
    "slice": "axial",
    "row": 8,
-   "col": 16,
+   "col": 33,
    "voxel_zyx": [
     20,
     8,
-    16
+    33
    ],
-   "value": 0.8282510638237
+   "value": 0.5531514883041382
   },
   {
    "acq": "pgse",
    "b": 1000,
    "angle_index": 29,
    "slice": "yz",
-   "row": 12,
-   "col": 5,
+   "row": 11,
+   "col": 28,
    "voxel_zyx": [
-    12,
-    5,
+    11,
+    28,
     20
    ],
-   "value": 0.4939746856689453
+   "value": 0.5421094298362732
   },
   {
    "acq": "pgse",
@@ -49,27 +49,27 @@
    "angle_index": 11,
    "slice": "yz",
    "row": 17,
-   "col": 24,
+   "col": 20,
    "voxel_zyx": [
     17,
-    24,
+    20,
     20
    ],
-   "value": 0.435744047164917
+   "value": 0.5010320544242859
   },
   {
    "acq": "pgse",
    "b": 1925,
    "angle_index": 9,
    "slice": "yz",
-   "row": 12,
-   "col": 14,
+   "row": 11,
+   "col": 37,
    "voxel_zyx": [
-    12,
-    14,
+    11,
+    37,
     20
    ],
-   "value": 0.3847217857837677
+   "value": 0.3113398253917694
   },
   {
    "acq": "pgse",
@@ -77,27 +77,27 @@
    "angle_index": 14,
    "slice": "xz",
    "row": 21,
-   "col": 21,
+   "col": 36,
    "voxel_zyx": [
     21,
     20,
-    21
+    36
    ],
-   "value": 0.20797069370746613
+   "value": 0.5149438977241516
   },
   {
    "acq": "pgse",
    "b": 3094,
    "angle_index": 3,
    "slice": "axial",
-   "row": 31,
-   "col": 34,
+   "row": 32,
+   "col": 35,
    "voxel_zyx": [
     20,
-    31,
-    34
+    32,
+    35
    ],
-   "value": 0.5505861639976501
+   "value": 0.15882687270641327
   },
   {
    "acq": "pgse",
@@ -105,41 +105,41 @@
    "angle_index": 27,
    "slice": "yz",
    "row": 21,
-   "col": 8,
+   "col": 17,
    "voxel_zyx": [
     21,
-    8,
+    17,
     20
    ],
-   "value": 0.027717679738998413
+   "value": 0.5420868992805481
   },
   {
    "acq": "pgse",
    "b": 3094,
    "angle_index": 29,
    "slice": "axial",
-   "row": 18,
-   "col": 20,
+   "row": 19,
+   "col": 39,
    "voxel_zyx": [
     20,
-    18,
-    20
+    19,
+    39
    ],
-   "value": 0.17869140207767487
+   "value": 0.15305876731872559
   },
   {
    "acq": "ogse",
    "b": 1000,
    "angle_index": 28,
    "slice": "axial",
-   "row": 13,
-   "col": 32,
+   "row": 14,
+   "col": 25,
    "voxel_zyx": [
     20,
-    13,
-    32
+    14,
+    25
    ],
-   "value": 0.5264651775360107
+   "value": 0.7347559928894043
   },
   {
    "acq": "ogse",
@@ -147,83 +147,83 @@
    "angle_index": 4,
    "slice": "xz",
    "row": 37,
-   "col": 13,
+   "col": 25,
    "voxel_zyx": [
     37,
     20,
-    13
+    25
    ],
-   "value": 0.6296810507774353
+   "value": 0.5481890439987183
   },
   {
    "acq": "ogse",
    "b": 1000,
    "angle_index": 4,
    "slice": "xz",
-   "row": 16,
-   "col": 38,
+   "row": 18,
+   "col": 1,
    "voxel_zyx": [
-    16,
+    18,
     20,
-    38
+    1
    ],
-   "value": 0.3360186219215393
+   "value": 0.5508695840835571
   },
   {
    "acq": "ogse",
    "b": 1925,
    "angle_index": 32,
    "slice": "axial",
-   "row": 20,
-   "col": 3,
+   "row": 21,
+   "col": 18,
    "voxel_zyx": [
     20,
-    20,
-    3
+    21,
+    18
    ],
-   "value": 0.1559096872806549
+   "value": 0.5130321979522705
   },
   {
    "acq": "ogse",
    "b": 1925,
    "angle_index": 9,
    "slice": "axial",
-   "row": 27,
-   "col": 34,
+   "row": 28,
+   "col": 33,
    "voxel_zyx": [
     20,
-    27,
-    34
+    28,
+    33
    ],
-   "value": 0.6476098299026489
+   "value": 0.3176901042461395
   },
   {
    "acq": "ogse",
    "b": 1925,
    "angle_index": 2,
    "slice": "axial",
-   "row": 19,
-   "col": 36,
+   "row": 21,
+   "col": 13,
    "voxel_zyx": [
     20,
-    19,
-    36
+    21,
+    13
    ],
-   "value": 0.08152098953723907
+   "value": 0.44662564992904663
   },
   {
    "acq": "ogse",
    "b": 3094,
    "angle_index": 17,
    "slice": "axial",
-   "row": 37,
+   "row": 38,
    "col": 18,
    "voxel_zyx": [
     20,
-    37,
+    38,
     18
    ],
-   "value": 0.38007527589797974
+   "value": 0.15137560665607452
   },
   {
    "acq": "ogse",
@@ -231,69 +231,69 @@
    "angle_index": 26,
    "slice": "yz",
    "row": 6,
-   "col": 15,
+   "col": 16,
    "voxel_zyx": [
     6,
-    15,
+    16,
     20
    ],
-   "value": 0.28774726390838623
+   "value": 0.3660031259059906
   },
   {
    "acq": "ogse",
    "b": 3094,
    "angle_index": 26,
    "slice": "axial",
-   "row": 21,
-   "col": 11,
+   "row": 22,
+   "col": 24,
    "voxel_zyx": [
     20,
-    21,
-    11
+    22,
+    24
    ],
-   "value": 0.17344647645950317
+   "value": 0.26833653450012207
   },
   {
    "acq": "planar",
    "b": 1000,
    "angle_index": 33,
    "slice": "axial",
-   "row": 27,
-   "col": 5,
+   "row": 28,
+   "col": 2,
    "voxel_zyx": [
     20,
-    27,
-    5
+    28,
+    2
    ],
-   "value": 0.602978527545929
+   "value": 0.5462292432785034
   },
   {
    "acq": "planar",
    "b": 1000,
    "angle_index": 5,
    "slice": "axial",
-   "row": 36,
-   "col": 24,
+   "row": 37,
+   "col": 27,
    "voxel_zyx": [
     20,
-    36,
-    24
+    37,
+    27
    ],
-   "value": 0.5208159685134888
+   "value": 0.5425070524215698
   },
   {
    "acq": "planar",
    "b": 1000,
    "angle_index": 15,
    "slice": "xz",
-   "row": 13,
-   "col": 20,
+   "row": 14,
+   "col": 24,
    "voxel_zyx": [
-    13,
+    14,
     20,
-    20
+    24
    ],
-   "value": 0.5505762696266174
+   "value": 0.5996161699295044
   },
   {
    "acq": "planar",
@@ -301,13 +301,13 @@
    "angle_index": 4,
    "slice": "xz",
    "row": 23,
-   "col": 33,
+   "col": 39,
    "voxel_zyx": [
     23,
     20,
-    33
+    39
    ],
-   "value": 0.2773198187351227
+   "value": 0.33762162923812866
   },
   {
    "acq": "planar",
@@ -315,41 +315,41 @@
    "angle_index": 16,
    "slice": "yz",
    "row": 15,
-   "col": 28,
+   "col": 15,
    "voxel_zyx": [
     15,
-    28,
+    15,
     20
    ],
-   "value": 0.5358010530471802
+   "value": 0.5386373996734619
   },
   {
    "acq": "planar",
    "b": 1925,
    "angle_index": 22,
    "slice": "yz",
-   "row": 34,
-   "col": 9,
+   "row": 33,
+   "col": 18,
    "voxel_zyx": [
-    34,
-    9,
+    33,
+    18,
     20
    ],
-   "value": 0.29040423035621643
+   "value": 0.5154017806053162
   },
   {
    "acq": "planar",
    "b": 3094,
    "angle_index": 15,
    "slice": "axial",
-   "row": 26,
+   "row": 27,
    "col": 32,
    "voxel_zyx": [
     20,
-    26,
+    27,
     32
    ],
-   "value": 0.6566401124000549
+   "value": 0.1527828723192215
   },
   {
    "acq": "planar",
@@ -357,27 +357,27 @@
    "angle_index": 19,
    "slice": "yz",
    "row": 18,
-   "col": 28,
+   "col": 30,
    "voxel_zyx": [
     18,
-    28,
+    30,
     20
    ],
-   "value": 0.4687488377094269
+   "value": 0.16253267228603363
   },
   {
    "acq": "planar",
    "b": 3094,
    "angle_index": 13,
    "slice": "axial",
-   "row": 18,
-   "col": 26,
+   "row": 20,
+   "col": 5,
    "voxel_zyx": [
     20,
-    18,
-    26
+    20,
+    5
    ],
-   "value": 0.2701411247253418
+   "value": 0.15124739706516266
   },
   {
    "acq": "spherical",
@@ -385,13 +385,13 @@
    "angle_index": 0,
    "slice": "xz",
    "row": 28,
-   "col": 21,
+   "col": 6,
    "voxel_zyx": [
     28,
     20,
-    21
+    6
    ],
-   "value": 0.51341712474823
+   "value": 0.5657763481140137
   },
   {
    "acq": "spherical",
@@ -399,13 +399,13 @@
    "angle_index": 0,
    "slice": "yz",
    "row": 10,
-   "col": 35,
+   "col": 26,
    "voxel_zyx": [
     10,
-    35,
+    26,
     20
    ],
-   "value": 0.51341712474823
+   "value": 0.5458260178565979
   },
   {
    "acq": "spherical",
@@ -413,27 +413,27 @@
    "angle_index": 0,
    "slice": "xz",
    "row": 29,
-   "col": 27,
+   "col": 7,
    "voxel_zyx": [
     29,
     20,
-    27
+    7
    ],
-   "value": 0.51341712474823
+   "value": 0.5498932600021362
   },
   {
    "acq": "spherical",
    "b": 1925,
    "angle_index": 0,
    "slice": "axial",
-   "row": 15,
-   "col": 7,
+   "row": 16,
+   "col": 16,
    "voxel_zyx": [
     20,
-    15,
-    7
+    16,
+    16
    ],
-   "value": 0.27711206674575806
+   "value": 0.5762274861335754
   },
   {
    "acq": "spherical",
@@ -441,13 +441,13 @@
    "angle_index": 0,
    "slice": "yz",
    "row": 22,
-   "col": 21,
+   "col": 27,
    "voxel_zyx": [
     22,
-    21,
+    27,
     20
    ],
-   "value": 0.27711206674575806
+   "value": 0.5053591132164001
   },
   {
    "acq": "spherical",
@@ -455,27 +455,27 @@
    "angle_index": 0,
    "slice": "xz",
    "row": 25,
-   "col": 16,
+   "col": 20,
    "voxel_zyx": [
     25,
     20,
-    16
+    20
    ],
-   "value": 0.27711206674575806
+   "value": 0.5207124948501587
   },
   {
    "acq": "spherical",
    "b": 3094,
    "angle_index": 0,
    "slice": "xz",
-   "row": 37,
-   "col": 18,
+   "row": 38,
+   "col": 12,
    "voxel_zyx": [
-    37,
+    38,
     20,
-    18
+    12
    ],
-   "value": 0.12711454927921295
+   "value": 0.15003402531147003
   },
   {
    "acq": "spherical",
@@ -483,27 +483,27 @@
    "angle_index": 0,
    "slice": "yz",
    "row": 4,
-   "col": 22,
+   "col": 18,
    "voxel_zyx": [
     4,
-    22,
+    18,
     20
    ],
-   "value": 0.12711454927921295
+   "value": 0.2757808268070221
   },
   {
    "acq": "spherical",
    "b": 3094,
    "angle_index": 0,
    "slice": "axial",
-   "row": 21,
-   "col": 16,
+   "row": 22,
+   "col": 28,
    "voxel_zyx": [
     20,
-    21,
-    16
+    22,
+    28
    ],
-   "value": 0.12711454927921295
+   "value": 0.28671911358833313
   }
  ]
 }

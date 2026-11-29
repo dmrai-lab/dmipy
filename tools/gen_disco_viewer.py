@@ -46,7 +46,7 @@ COORD_SCALE = 1000        # uint16 per voxel
 SLICES = ("axial", "xz", "yz")
 TCK_SHA = "92176064b9170a2e"
 # the manifest fields carried to the page; anything else (and any path) is dropped
-PROVENANCE_KEYS = ("schema", "stand_in", "stand_in_note", "grid", "rotation", "units", "envelope", "pack", "engine",
+PROVENANCE_KEYS = ("schema", "not_available", "split_half_floor_meaning", "stand_in", "stand_in_note", "grid", "rotation", "units", "envelope", "pack", "engine",
                    "limits", "outside_envelope", "se_meaning")
 
 
@@ -180,6 +180,8 @@ def main(frames_path, tck_path, out=OUT):
     open(os.path.join(out, "strands.bin"), "wb").write(counts.tobytes() + pts.tobytes())
 
     prov = {k: man[k] for k in PROVENANCE_KEYS if k in man}
+    if isinstance(prov.get("units"), dict):          # no standard-error volume is shown or shipped: drop its unit
+        prov["units"] = {k: v for k, v in prov["units"].items() if k != "se"}
     index = dict(
         schema="disco-viewer-page/1",
         provenance=prov,
