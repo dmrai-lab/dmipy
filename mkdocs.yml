@@ -69,6 +69,7 @@ nav:
       - Spin studio: studio/spins.md
       - Replay phantoms:
           - The brain, replayed: phantoms/brain.md
+          - "The DiSCo phantom in a virtual scanner": studio/disco.md
       - The replay guide:
           - What it covers: replay/index.md
           - The pack: replay/pack.md
