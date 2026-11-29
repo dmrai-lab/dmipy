@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiSCo virtual scanner — dmipy</title>
+<style>
+ :root{--bg:#07090f;--panel:#0d1120;--surface:#111827;--ink:#e8edf5;--mut:#7a8499;--acc:#4af0c4;--acc2:#7b9cff;--warn:#f5a97f;--border:rgba(255,255,255,.08);
+       --ax:#f5c26b;--xz:#4af0c4;--yz:#c39bff}
+ *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 "DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+ #wrap{max-width:1240px;margin:0 auto;padding:12px 16px 24px}
+ h1{font:600 17px/1.2 "Fraunces",Georgia,serif;margin:0 0 2px} .sub{color:var(--mut);font-size:11.5px;margin:0 0 10px;max-width:880px}
+ #banner{display:none;margin:0 0 10px;padding:8px 12px;border:1px solid var(--warn);border-radius:6px;color:#07090f;font-weight:700;letter-spacing:.04em;text-align:center;
+   background:repeating-linear-gradient(-45deg,#f5a97f 0 14px,#f7bb98 14px 28px)}
+ #banner.on{display:block}
+ #viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px}
+ .ttl{font-size:11px;color:var(--mut);margin:0 0 6px} .ttl b{color:var(--ink);font-weight:500}
+ canvas{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px;touch-action:none}
+ #c3{aspect-ratio:1/1}
+ #slices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #slices .big{grid-column:1 / span 2}
+ .sl canvas{aspect-ratio:1/1;border:1px solid var(--border)}
+ .sl.ax canvas{border-color:var(--ax)} .sl.xz canvas{border-color:var(--xz)} .sl.yz canvas{border-color:var(--yz)}
+ .sl .ttl b.ax{color:var(--ax)} .sl .ttl b.xz{color:var(--xz)} .sl .ttl b.yz{color:var(--yz)}
+ .sl.big canvas{max-width:300px;margin:0 auto}
+ #ctl{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:14px;margin:0 0 12px}
+ .grp h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;font-weight:500}
+ .seg{display:grid;gap:4px} .seg.n4{grid-template-columns:repeat(4,1fr)} .seg.n3{grid-template-columns:repeat(3,1fr)}
+ .seg button,.btn{background:var(--surface);color:var(--mut);border:1px solid var(--border);border-radius:6px;padding:8px 4px;font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation}
+ .seg button.on{background:var(--acc2);color:#07090f;border-color:var(--acc2);font-weight:600}
+ .seg button small{display:block;font-size:10px;font-weight:400;opacity:.8}
+ .seg button:disabled{opacity:.4;cursor:not-allowed;background:var(--bg)}
+ #bnote{font-size:11px;color:var(--warn);margin-top:6px;min-height:0}
+ .row{display:flex;gap:8px;align-items:center} .row input[type=range]{flex:1;accent-color:var(--acc2)}
+ .btn{padding:7px 12px;color:var(--ink)} .val{color:var(--acc);font-variant-numeric:tabular-nums}
+ #readout{font-size:11.5px;color:#c7cdd8;margin-top:6px;min-height:1.5em}
+ #cap{font-size:12px;color:#dfe6f2;margin:0 0 10px;min-height:1.5em}
+ #scale{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut);margin-top:8px}
+ #scale i{flex:0 0 120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#000,#fff)}
+ .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+ .notes p{margin:0 0 8px;font-size:12px;color:#c7cdd8} .notes a{color:var(--acc2)}
+ #limits{white-space:pre-wrap;font-size:12px;color:#c7cdd8}
+ .lg{font-size:10.5px;color:var(--mut);margin-top:6px} .lg span{font-weight:600}
+ @media (max-width:860px){
+   #wrap{padding:10px 12px 24px}
+   #viz{grid-template-columns:1fr} #ctl{grid-template-columns:1fr} .notes{grid-template-columns:1fr}
+   #slices{grid-template-columns:1fr 1fr 1fr} #slices .big{grid-column:auto}
+   .sl.big canvas{max-width:none}
+   .seg button{padding:10px 4px}
+ }
+</style></head><body>
+<div id="wrap">
+ <h1>The DiSCo phantom in a virtual scanner</h1>
+ <p class="sub">The phantom turns slowly in the scanner while the measurement stays put. Left, its fibre strands; right, the
+  diffusion-weighted signal on three slices through its centre, which turn with it. Choose the pulse and the b-value.</p>
+ <div id="banner" role="alert">STAND-IN DATA — not DiSCo; layout test only</div>
+ <div id="ctl">
+  <div class="grp"><h2>Pulse</h2>
+   <div class="seg n4" id="acq">
+    <button data-a="pgse" class="on">pulsed<small>PGSE</small></button>
+    <button data-a="ogse">oscillating<small>OGSE</small></button>
+    <button data-a="planar">planar<small>b-tensor</small></button>
+    <button data-a="spherical">spherical<small>b-tensor</small></button>
+   </div></div>
+  <div class="grp"><h2>b-value, s/mm²</h2>
+   <div class="seg n3" id="bval"><button data-b="1000" class="on">1000</button><button data-b="1925">1925</button><button data-b="3094">3094</button></div>
+   <div id="bnote"></div></div>
+  <div class="grp"><h2>Angle</h2>
+   <div class="row"><button class="btn" id="play">pause</button><input type="range" id="ang" min="0" max="359" step="1" value="0" aria-label="angle"><span class="val" id="angV">0°</span></div>
+   <div id="readout"></div></div>
+ </div>
+ <p id="cap"></p>
+ <div id="viz">
+  <div class="card">
+   <div class="ttl"><b>Fibre strands</b>, turning about the vertical axis</div>
+   <canvas id="c3" width="560" height="560" aria-label="the phantom's fibre strands, rotating"></canvas>
+   <div class="lg">colour = direction along the phantom's own axes: <span style="color:#ff6b6b">x red</span>,
+    <span style="color:#6bff8f">y green</span>, <span style="color:#7aa2ff">z blue</span>. Framed planes = the three slices.</div>
+  </div>
+  <div class="card">
+   <div id="slices">
+    <div class="sl ax big"><div class="ttl"><b class="ax">across the axis</b> — turns with the phantom</div><canvas id="sAx" width="360" height="360"></canvas></div>
+    <div class="sl xz"><div class="ttl"><b class="xz">along the axis</b> (x–z plane)</div><canvas id="sXz" width="240" height="240"></canvas></div>
+    <div class="sl yz"><div class="ttl"><b class="yz">along the axis</b> (y–z plane)</div><canvas id="sYz" width="240" height="240"></canvas></div>
+   </div>
+   <div id="scale"><span>S/S<sub>0</sub> 0</span><i></i><span id="scaleTop"></span></div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="card">
+   <p><b>These views were computed once from the stored simulation; nothing here is simulated in your browser.</b>
+    Each image is a stored frame, one every 10°; between frames the page shows the nearest one.</p>
+   <p>To run other acquisitions on the phantom yourself, use the public
+    <a id="spaceLink" href="https://huggingface.co/spaces/rfick/disco-replay" target="_blank" rel="noopener">DiSCo replay Space on Hugging Face</a>.</p>
+   <p id="credit">Strands: the DiSCo phantom's published fibre trajectories, a fixed random subset drawn here.
+    Rafael-Patino et al., The Diffusion-Simulated Connectivity (DiSCo) dataset, <i>Data in Brief</i> 38 (2021) 107429, CC BY 4.0.</p>
+  </div>
+  <div class="card"><div class="grp"><h2>Limits of these frames</h2><div id="limits"></div></div></div>
+ </div>
+</div>
+<script>
+(async function(){
+ 'use strict';
+ const $ = s => document.querySelector(s);
+ const IX = await (await fetch('disco_data/index.json')).json();
+ const FR = new Uint8Array(await (await fetch('disco_data/frames.bin')).arrayBuffer());
+ const SB = await (await fetch('disco_data/strands.bin')).arrayBuffer();
+ const N = IX.grid, NN = N * N, NA = IX.angles_deg.length, STEP = 360 / NA;
+ const Q = IX.quant;
+ // ---- frames ----
+ const setOf = (acq, b) => IX.sets.find(s => s.acq === acq && s.b === b);
+ // a setting the delivery leaves out (beyond the scanner's gradient) is listed in IX.absent and greyed out
+ const absentOf = (acq, b) => (IX.absent || []).find(a => a.acq === acq && a.shell === b);
+ const BEYOND = "beyond this scanner's gradient";
+ const fmtB = v => (Math.round(v) === v ? String(v) : v.toFixed(1));
+ const why = a => { const o = a.outside_envelope || {}, t = v => (typeof v === 'object' ? JSON.stringify(v) : String(v));
+   return [o.figure !== undefined && 'needs ' + t(o.figure), o.limit !== undefined && 'limit ' + t(o.limit)].filter(Boolean).join(', '); };
+ const slice = (acq, b, ai, sl) => { const s = setOf(acq, b); const a = s.n_angles === 1 ? 0 : ai;
+   const o = s.offset + (a * 3 + IX.slices.indexOf(sl)) * NN; return FR.subarray(o, o + NN); };
+ const value = (acq, b, ai, sl, row, col) => { const q = slice(acq, b, ai, sl)[row * N + col]; return q === Q.masked ? NaN : (q - Q.offset) / Q.scale; };
+ const winTop = {};   // a fixed window per set, so the images are comparable across angles
+ for (const s of IX.sets) { const h = new Uint32Array(256); const end = s.offset + s.n_angles * 3 * NN;
+   for (let i = s.offset; i < end; i++) h[FR[i]]++; let tot = 0; for (let q = 1; q < 256; q++) tot += h[q];
+   let acc = 0, top = 255; for (let q = 1; q < 256; q++) { acc += h[q]; if (acc >= 0.995 * tot) { top = q; break; } }
+   winTop[s.key] = Math.max(top, 2); }
+ const off = {}, images = {};
+ for (const sl of IX.slices) { const c = document.createElement('canvas'); c.width = N; c.height = N; off[sl] = c; }
+ function paint(sl, data, top) {   // a slice into its offscreen canvas; rows flipped so the second axis points up
+   const c = off[sl], ctx = c.getContext('2d'), im = ctx.createImageData(N, N), d = im.data;
+   for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
+     const q = data[r * N + k], o = 4 * ((N - 1 - r) * N + k);
+     if (q === Q.masked) { d[o + 3] = 0; continue; }
+     const t = Math.min(1, (q - 1) / (top - 1)), g = Math.round(255 * Math.pow(t, 0.9));
+     d[o] = g; d[o + 1] = Math.round(g * 0.97); d[o + 2] = Math.round(g * 0.92); d[o + 3] = 255; }
+   ctx.putImageData(im, 0, 0); images[sl] = d; }
+ // ---- strands ----
+ const nS = IX.strands.n, cnt = new Uint16Array(SB, 0, nS), nP = IX.strands.n_points;
+ const raw = new Uint16Array(SB, 2 * nS, 3 * nP);
+ const P = new Float32Array(3 * nP); for (let i = 0; i < 3 * nP; i++) P[i] = raw[i] / IX.strands.coord_scale - N / 2;
+ const LV = 4, bins = Array.from({ length: LV * LV * LV }, () => []);
+ { let p = 0; for (let s = 0; s < nS; s++) { for (let j = 0; j < cnt[s] - 1; j++) { const a = p + j, b = a + 1;
+     let dx = Math.abs(P[3*b] - P[3*a]), dy = Math.abs(P[3*b+1] - P[3*a+1]), dz = Math.abs(P[3*b+2] - P[3*a+2]); const m = Math.max(dx, dy, dz) || 1;
+     const q = v => Math.min(LV - 1, Math.floor(v / m * LV)); bins[(q(dx) * LV + q(dy)) * LV + q(dz)].push(a); }
+   p += cnt[s]; } }
+ const binCol = bins.map((_, i) => { const r = Math.floor(i / (LV * LV)), g = Math.floor(i / LV) % LV, b = i % LV;
+   const f = v => Math.round(40 + 215 * (v + 0.5) / LV); return `rgb(${f(r)},${f(g)},${f(b)})`; });
+ const binIdx = bins.map(a => Int32Array.from(a));
+ const SX = new Float32Array(nP), SY = new Float32Array(nP);
+ const EL = 18 * Math.PI / 180, ce = Math.cos(EL), se = Math.sin(EL);
+ const c3 = $('#c3'), x3 = c3.getContext('2d');
+ function fit(c) { const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = Math.round((r.width || c.width) * dpr);
+   if (w > 0 && c.width !== w) { c.width = w; c.height = w; } }
+ const proj = (x, y, z, th, s, cx, cy) => { const ct = Math.cos(th), st = Math.sin(th), X = x * ct - y * st, Y = x * st + y * ct;
+   return [cx + s * X, cy - s * (z * ce + Y * se)]; };
+ let drawOps = 0;
+ function draw3(th, acq) {
+   const W = c3.width, s = W / (N * 1.85), cx = W / 2, cy = W / 2 + W * 0.02, ct = Math.cos(th), st = Math.sin(th);
+   x3.setTransform(1, 0, 0, 1, 0, 0); x3.globalCompositeOperation = 'source-over'; x3.fillStyle = '#07090f'; x3.fillRect(0, 0, W, W);
+   for (let i = 0; i < nP; i++) { const x = P[3*i], y = P[3*i+1], z = P[3*i+2], X = x * ct - y * st, Y = x * st + y * ct;
+     SX[i] = cx + s * X; SY[i] = cy - s * (z * ce + Y * se); }
+   x3.globalAlpha = 0.28; x3.lineWidth = Math.max(1, W / 800);
+   for (let k = 0; k < binIdx.length; k++) { const ix = binIdx[k]; if (!ix.length) continue;
+     x3.strokeStyle = binCol[k]; x3.beginPath();
+     for (let j = 0; j < ix.length; j++) { const a = ix[j]; x3.moveTo(SX[a], SY[a]); x3.lineTo(SX[a+1], SY[a+1]); }
+     x3.stroke(); drawOps++; }
+   x3.globalCompositeOperation = 'source-over'; x3.globalAlpha = 1; x3.lineWidth = Math.max(1, W / 450);
+   const h = N / 2, c0 = 0.5;   // the slices hold voxel 20, centred half a voxel past the grid centre
+   const loop = (pts, col, dash) => { x3.strokeStyle = col; x3.setLineDash(dash || []); x3.beginPath();
+     pts.forEach((p, i) => { const [u, v] = proj(p[0], p[1], p[2], th, s, cx, cy); i ? x3.lineTo(u, v) : x3.moveTo(u, v); });
+     x3.closePath(); x3.stroke(); x3.setLineDash([]); drawOps++; };
+   const cssv = getComputedStyleSafe;
+   loop([[-h,-h,c0],[h,-h,c0],[h,h,c0],[-h,h,c0]], cssv('--ax'));
+   loop([[-h,c0,-h],[h,c0,-h],[h,c0,h],[-h,c0,h]], cssv('--xz'));
+   loop([[c0,-h,-h],[c0,h,-h],[c0,h,h],[c0,-h,h]], cssv('--yz'));
+   x3.globalAlpha = 0.35; loop([[-h,-h,-h],[h,-h,-h],[h,h,-h],[-h,h,-h]], '#7a8499', [3, 4]); loop([[-h,-h,h],[h,-h,h],[h,h,h],[-h,h,h]], '#7a8499', [3, 4]); x3.globalAlpha = 1;
+   if (acq === 'pgse' || acq === 'ogse') {   // the gradient stays in the scanner: drawn without the rotation
+     const g = IX.gradient_lab, e = g === 'y' ? [0, 1, 0] : g === 'z' ? [0, 0, 1] : [1, 0, 0];
+     const [u0, v0] = proj(-e[0]*h*1.15, -e[1]*h*1.15, -e[2]*h*1.15 - h*1.1, 0, s, cx, cy), [u1, v1] = proj(e[0]*h*1.15, e[1]*h*1.15, e[2]*h*1.15 - h*1.1, 0, s, cx, cy);
+     x3.strokeStyle = '#e8edf5'; x3.fillStyle = '#e8edf5'; x3.beginPath(); x3.moveTo(u0, v0); x3.lineTo(u1, v1); x3.stroke();
+     const a = Math.atan2(v1 - v0, u1 - u0), L = W / 50;
+     x3.beginPath(); x3.moveTo(u1, v1); x3.lineTo(u1 - L * Math.cos(a - 0.4), v1 - L * Math.sin(a - 0.4)); x3.lineTo(u1 - L * Math.cos(a + 0.4), v1 - L * Math.sin(a + 0.4)); x3.closePath(); x3.fill();
+     x3.font = `${Math.round(W / 42)}px ui-monospace,monospace`; x3.fillText('gradient, fixed in the scanner', u0, v0 + W / 30); drawOps++; }
+ }
+ function getComputedStyleSafe(n) { const fall = { '--ax': '#f5c26b', '--xz': '#4af0c4', '--yz': '#c39bff' };
+   try { const v = window.getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || fall[n]; } catch (e) { return fall[n]; } }
+ // ---- slices on screen ----
+ function blit(canvas, src, th) { const ctx = canvas.getContext('2d'), W = canvas.width;
+   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#07090f'; ctx.fillRect(0, 0, W, W); ctx.imageSmoothingEnabled = false;
+   const k = th === null ? 0.96 : 0.70;   // a turning square needs room for its diagonal
+   ctx.translate(W / 2, W / 2); if (th !== null) ctx.rotate(-th); ctx.drawImage(src, -W * k / 2, -W * k / 2, W * k, W * k); ctx.setTransform(1, 0, 0, 1, 0, 0); drawOps++; }
+ // ---- state ----
+ const S = { acq: 'pgse', b: 1000, deg: 0, playing: true, last: null };
+ const LABEL = { pgse: 'pulsed gradients (PGSE)', ogse: 'oscillating gradients (OGSE)', planar: 'a planar b-tensor', spherical: 'a spherical b-tensor' };
+ const frameOf = deg => ((Math.round(deg / STEP) % NA) + NA) % NA;
+ let shown = null;
+ function render() {
+   [c3, $('#sAx'), $('#sXz'), $('#sYz')].forEach(fit);
+   if (!setOf(S.acq, S.b)) { const ok = IX.sets.find(s => s.acq === S.acq) || IX.sets[0]; S.acq = ok.acq; S.b = ok.b; }
+   syncButtons();
+   const ai = frameOf(S.deg), th = S.deg * Math.PI / 180, set = setOf(S.acq, S.b), key = set.key + '|' + (set.n_angles === 1 ? 0 : ai);
+   if (key !== shown) { const top = winTop[set.key]; for (const sl of IX.slices) paint(sl, slice(S.acq, S.b, ai, sl), top); shown = key;
+     $('#scaleTop').textContent = ((top - 1) / Q.scale).toFixed(2); }
+   draw3(th, S.acq);
+   blit($('#sAx'), off.axial, th); blit($('#sXz'), off.xz, null); blit($('#sYz'), off.yz, null);
+   $('#angV').textContent = Math.round(S.deg) + '°'; $('#ang').value = String(Math.round(S.deg) % 360);
+   $('#readout').innerHTML = `${LABEL[S.acq]}, b = ${fmtB(set.b_true ?? set.b)} s/mm² · stored frame shown: <span class="val">${(ai * STEP).toFixed(0)}°</span>`;
+   $('#cap').textContent = S.acq === 'spherical'
+     ? 'A spherical b-tensor measures every direction equally, so turning the phantom changes nothing it measures: the image is the same at every angle.'
+     : 'The measurement keeps its direction in the scanner while the phantom turns, so what each voxel shows changes with the angle.';
+ }
+ function syncButtons() {
+   for (const o of $('#acq').querySelectorAll('button')) { const a = o.dataset.a, none = !IX.sets.some(s => s.acq === a);
+     o.disabled = none; o.title = none ? BEYOND : ''; o.classList.toggle('on', a === S.acq); }
+   const notes = [];
+   for (const o of $('#bval').querySelectorAll('button')) { const b = Number(o.dataset.b), ab = absentOf(S.acq, b);
+     o.disabled = !!ab; o.title = ab ? BEYOND : ''; o.classList.toggle('on', b === S.b);
+     o.innerHTML = ab ? `${b}<small>${BEYOND}</small>` : String(b);
+     if (ab) notes.push(`b ${b}: ${BEYOND}${why(ab) ? ' (' + why(ab) + ')' : ''}.`); }
+   $('#bnote').textContent = notes.join(' '); }
+ function seg(id, attr, on) { const p = $(id); for (const b of p.querySelectorAll('button')) b.addEventListener('click', () => {
+   if (b.disabled) return; on(b.dataset[attr]); render(); }); }
+ seg('#acq', 'a', v => { S.acq = v; }); seg('#bval', 'b', v => { S.b = Number(v); });
+ $('#ang').addEventListener('input', e => { S.deg = Number(e.target.value); S.playing = false; $('#play').textContent = 'play'; render(); });
+ $('#play').addEventListener('click', () => { S.playing = !S.playing; $('#play').textContent = S.playing ? 'pause' : 'play'; S.last = null; });
+ const DEG_PER_S = 8;
+ function tick(t) { if (S.playing) { if (S.last !== null) S.deg = (S.deg + DEG_PER_S * (t - S.last) / 1000) % 360; S.last = t; render(); } else S.last = null;
+   if (window.requestAnimationFrame) window.requestAnimationFrame(tick); }
+ try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.playing = false; $('#play').textContent = 'play'; } } catch (e) {}
+ if (window.addEventListener) window.addEventListener('resize', () => render());
+ // ---- the words that come from the data ----
+ $('#banner').classList.toggle('on', !!IX.stand_in);
+ $('#limits').textContent = (IX.limits ? String(IX.limits) : 'Arrives with the real frames: this panel will quote the dataset card in its own words.')
+   + (IX.absent || []).map(a => `\n\nNot shown: ${LABEL[a.acq] || a.acq} at b ${a.shell}, ${BEYOND}${why(a) ? ' (' + why(a) + ')' : ''}.`).join('');
+ if (IX.space) $('#spaceLink').href = IX.space;
+ render();
+ if (window.requestAnimationFrame) window.requestAnimationFrame(tick);
+ window.__disco = { index: IX, slice, value, images, frameOf, render, state: S, winTop, drawOps: () => drawOps,
+   set(o) { Object.assign(S, o); render(); } };
+})().catch(e => { console.error('disco viewer:', e); const b = document.querySelector('#banner'); if (b) { b.textContent = 'The viewer could not load its data.'; b.classList.add('on'); } });
+</script>
+</body></html>

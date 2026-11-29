@@ -1,0 +1,257 @@
+{
+ "schema": "disco-viewer-page/1",
+ "provenance": {
+  "schema": "disco-viewer-frames/1",
+  "stand_in": true,
+  "stand_in_note": "SYNTHETIC analytic signal on made-up bundles. Same keys and shapes as the real delivery; no number here is DiSCo's.",
+  "grid": {
+   "shape": [
+    40,
+    40,
+    40
+   ],
+   "index_order": "[z, y, x]",
+   "voxel_um": 25.0,
+   "frame": "phantom"
+  },
+  "rotation": {
+   "axis_phantom": "z (to be confirmed with the real frames)",
+   "angles_deg": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    70.0,
+    80.0,
+    90.0,
+    100.0,
+    110.0,
+    120.0,
+    130.0,
+    140.0,
+    150.0,
+    160.0,
+    170.0,
+    180.0,
+    190.0,
+    200.0,
+    210.0,
+    220.0,
+    230.0,
+    240.0,
+    250.0,
+    260.0,
+    270.0,
+    280.0,
+    290.0,
+    300.0,
+    310.0,
+    320.0,
+    330.0,
+    340.0,
+    350.0
+   ],
+   "gradient_lab": "x",
+   "convention": "frame a is the replay of the unrotated phantom with the gradient R^T(angle) x_lab; the page rotates the volume by +angle about the axis to show the lab view"
+  },
+  "units": {
+   "signal": "S/S0, dimensionless",
+   "b": "s/mm^2",
+   "se": "standard error of S/S0",
+   "s0": "arbitrary, max 1"
+  }
+ },
+ "stand_in": true,
+ "limits": null,
+ "angles_deg": [
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  70.0,
+  80.0,
+  90.0,
+  100.0,
+  110.0,
+  120.0,
+  130.0,
+  140.0,
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0,
+  220.0,
+  230.0,
+  240.0,
+  250.0,
+  260.0,
+  270.0,
+  280.0,
+  290.0,
+  300.0,
+  310.0,
+  320.0,
+  330.0,
+  340.0,
+  350.0
+ ],
+ "grid": 40,
+ "slice_index": 20,
+ "slices": [
+  "axial",
+  "xz",
+  "yz"
+ ],
+ "slice_layout": {
+  "axial": "z = slice_index; rows y, cols x",
+  "xz": "y = slice_index; rows z, cols x",
+  "yz": "x = slice_index; rows z, cols y"
+ },
+ "quant": {
+  "dtype": "uint8",
+  "masked": 0,
+  "scale": 254,
+  "offset": 1,
+  "meaning": "S/S0 = (q - 1) / 254, clipped to [0, 1]; q = 0 outside water"
+ },
+ "gradient_lab": "x",
+ "sets": [
+  {
+   "key": "rot/pgse/b1000",
+   "acq": "pgse",
+   "b": 1000,
+   "b_true": 1000.0,
+   "n_angles": 36,
+   "offset": 0,
+   "label": "PGSE, linear"
+  },
+  {
+   "key": "rot/pgse/b1925",
+   "acq": "pgse",
+   "b": 1925,
+   "b_true": 1925.0,
+   "n_angles": 36,
+   "offset": 172800,
+   "label": "PGSE, linear"
+  },
+  {
+   "key": "rot/pgse/b3094",
+   "acq": "pgse",
+   "b": 3094,
+   "b_true": 3094.0,
+   "n_angles": 36,
+   "offset": 345600,
+   "label": "PGSE, linear"
+  },
+  {
+   "key": "rot/ogse/b1000",
+   "acq": "ogse",
+   "b": 1000,
+   "b_true": 1000.0,
+   "n_angles": 36,
+   "offset": 518400,
+   "label": "OGSE, linear"
+  },
+  {
+   "key": "rot/ogse/b1925",
+   "acq": "ogse",
+   "b": 1925,
+   "b_true": 1925.0,
+   "n_angles": 36,
+   "offset": 691200,
+   "label": "OGSE, linear"
+  },
+  {
+   "key": "rot/ogse/b3094",
+   "acq": "ogse",
+   "b": 3094,
+   "b_true": 3094.0,
+   "n_angles": 36,
+   "offset": 864000,
+   "label": "OGSE, linear"
+  },
+  {
+   "key": "rot/planar/b1000",
+   "acq": "planar",
+   "b": 1000,
+   "b_true": 1000.0,
+   "n_angles": 36,
+   "offset": 1036800,
+   "label": "planar b-tensor"
+  },
+  {
+   "key": "rot/planar/b1925",
+   "acq": "planar",
+   "b": 1925,
+   "b_true": 1925.0,
+   "n_angles": 36,
+   "offset": 1209600,
+   "label": "planar b-tensor"
+  },
+  {
+   "key": "rot/planar/b3094",
+   "acq": "planar",
+   "b": 3094,
+   "b_true": 3094.0,
+   "n_angles": 36,
+   "offset": 1382400,
+   "label": "planar b-tensor"
+  },
+  {
+   "key": "fixed/spherical/b1000",
+   "acq": "spherical",
+   "b": 1000,
+   "b_true": 1000.0,
+   "n_angles": 1,
+   "offset": 1555200,
+   "label": "spherical b-tensor"
+  },
+  {
+   "key": "fixed/spherical/b1925",
+   "acq": "spherical",
+   "b": 1925,
+   "b_true": 1925.0,
+   "n_angles": 1,
+   "offset": 1560000,
+   "label": "spherical b-tensor"
+  },
+  {
+   "key": "fixed/spherical/b3094",
+   "acq": "spherical",
+   "b": 3094,
+   "b_true": 3094.0,
+   "n_angles": 1,
+   "offset": 1564800,
+   "label": "spherical b-tensor"
+  }
+ ],
+ "absent": [],
+ "frames": {
+  "file": "frames.bin",
+  "bytes": 1569600,
+  "sha256": "aa4f83a9f3565a9056ec21acfe1f14e7b4bc394423a499ae9a5c561b08114f3f",
+  "source_sha256": "97523e9fb4ebd4a533c46610fa50f896bd4b5c68e3818e5955d5dc430e04ebf0"
+ },
+ "strands": {
+  "file": "strands.bin",
+  "n": 2000,
+  "n_points": 53474,
+  "of": 12196,
+  "coord_scale": 1000,
+  "rdp_tol_vox": 0.15,
+  "seed": 0,
+  "source_sha256": "92176064b9170a2e252ddc39f91d6c45b6cb82acfb6996d56c7191e4df5085df",
+  "source": "https://huggingface.co/datasets/SubstrateCommons/disco-replay/resolve/8983a965504f99abbdb3d36382afea55cfd2350d/substrate/DiSCo_Strands_Trajectories.tck",
+  "credit": "Rafael-Patino et al., The Diffusion-Simulated Connectivity (DiSCo) dataset, Data in Brief 38 (2021) 107429, CC BY 4.0"
+ },
+ "space": "https://huggingface.co/spaces/rfick/disco-replay"
+}
