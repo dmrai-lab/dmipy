@@ -83,7 +83,17 @@ async function load(mutate) {
   if (IX.stand_in && !els['#banner']._cls.has('on')) fail('stand-in data but the banner is hidden');
   if (!IX.stand_in && els['#banner']._cls.has('on')) fail('real data but the banner shows');
   if (!els['#limits'].textContent) fail('the limits panel is empty');
-  for (const s of ['These views were computed once from the stored simulation; nothing here is simulated in your browser.',
+  const rt = els['#realtext'].textContent;
+  if (IX.stand_in && !/synthetic stand-in data/.test(rt)) fail('stand-in data but the page text claims the stored simulation: ' + rt);
+  if (!IX.stand_in && !/computed once from the stored simulation/.test(rt)) fail('real data but the page text does not say so: ' + rt);
+  const md = fs.readFileSync(path.join(STUDIO, 'disco.md'), 'utf8');
+  const status = md.slice(md.indexOf('<!-- disco-status:begin'), md.indexOf('<!-- disco-status:end -->'));
+  if (IX.stand_in && !/Stand-in data, for layout only/.test(status)) fail('disco.md: stand-in data but the stand-in notice is missing');
+  if (!IX.stand_in && /Stand-in/.test(status)) fail('disco.md: real data but the stand-in notice is still there');
+  if (!IX.stand_in && !/What is real here/.test(status)) fail('disco.md: real data but the status block is empty');
+  if (!/^\s*$/.test(md.slice(md.indexOf('<!-- disco-status:end -->')).split('**How the page works.**')[0].replace('<!-- disco-status:end -->',''))) fail('disco.md: text between the status block and the next paragraph');
+  if (/computed once from the stored simulation/.test(md.replace(status, ''))) fail('disco.md claims the stored simulation outside the status block');
+  for (const s of ['computed once from the stored simulation; nothing here is simulated in your browser.',
                    'https://huggingface.co/spaces/rfick/disco-replay', 'STAND-IN DATA — not DiSCo; layout test only'])
     if (!html.includes(s)) fail('the page lacks: ' + s);
   if (/guarantee/i.test(html)) fail('the page uses the word "guaranteed"');

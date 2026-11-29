@@ -86,7 +86,7 @@
  </div>
  <div class="notes">
   <div class="card">
-   <p><b>These views were computed once from the stored simulation; nothing here is simulated in your browser.</b>
+   <p><b id="realtext"></b>
     Each image is a stored frame, one every 10°; between frames the page shows the nearest one.</p>
    <p>To run other acquisitions on the phantom yourself, use the public
     <a id="spaceLink" href="https://huggingface.co/spaces/rfick/disco-replay" target="_blank" rel="noopener">DiSCo replay Space on Hugging Face</a>.</p>
@@ -227,6 +227,9 @@
  if (window.addEventListener) window.addEventListener('resize', () => render());
  // ---- the words that come from the data ----
  $('#banner').classList.toggle('on', !!IX.stand_in);
+ $('#realtext').textContent = IX.stand_in
+   ? "These images are synthetic stand-in data for testing the layout, not the DiSCo phantom's signal; the strands are real. Nothing here is simulated in your browser."
+   : 'These views were computed once from the stored simulation; nothing here is simulated in your browser.';
  $('#limits').textContent = (IX.limits ? String(IX.limits) : 'Arrives with the real frames: this panel will quote the dataset card in its own words.')
    + (IX.absent || []).map(a => `\n\nNot shown: ${LABEL[a.acq] || a.acq} at b ${a.shell}, ${BEYOND}${why(a) ? ' (' + why(a) + ')' : ''}.`).join('');
  if (IX.space) $('#spaceLink').href = IX.space;

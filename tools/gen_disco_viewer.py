@@ -98,6 +98,24 @@ def read_tck(path):
     return [P[a + 1:b] for a, b in zip(np.r_[-1, brk[:-1]], brk) if b - a > 2]
 
 
+STATUS_STAND_IN = ("> **Stand-in data, for layout only.** The diffusion-weighted images on this page are synthetic test data, "
+                   "not the DiSCo phantom's signal. The fibre strands are real. The phantom's own stored frames replace "
+                   "the test data when they are delivered, and this notice then disappears.")
+STATUS_REAL = ("**What is real here.** These views were computed once from the stored simulation of the DiSCo phantom; "
+               "nothing here is simulated in your browser.")
+MD = os.path.join(os.path.dirname(OUT.rstrip("/")), "disco.md")
+
+
+def write_status(stand_in, md=None):
+    """Write the status block of disco.md from the manifest's stand_in flag, so the notice cannot outlive the stand-in."""
+    md = md or MD
+    s = open(md).read()
+    a, b = s.index("<!-- disco-status:begin"), s.index("<!-- disco-status:end -->")
+    head = s[a:s.index("-->", a) + 3]
+    s = s[:a] + head + "\n" + (STATUS_STAND_IN if stand_in else STATUS_REAL) + "\n" + s[b:]
+    open(md, "w").write(s)
+
+
 def main(frames_path, tck_path, out=OUT):
     os.makedirs(out, exist_ok=True)
     man = json.load(open(os.path.join(os.path.dirname(os.path.abspath(frames_path)), "manifest.json")))
@@ -186,6 +204,7 @@ def main(frames_path, tck_path, out=OUT):
         space="https://huggingface.co/spaces/rfick/disco-replay",
     )
     json.dump(index, open(os.path.join(out, "index.json"), "w"), indent=1)
+    write_status(index["stand_in"])
 
     # check voxels: straight from the npz, no quantisation
     rng = np.random.default_rng(1)
