@@ -10,7 +10,7 @@ b-value, and watch the images change with the angle, or, for the spherical b-ten
 <p style="margin:.8em 0"><a href="../disco.html" target="_blank" rel="noopener"><strong>Open full-screen ↗</strong></a> &nbsp;·&nbsp; runs in your browser.</p>
 
 <!-- disco-status:begin (written by tools/gen_disco_viewer.py from the manifest's stand_in flag; do not edit) -->
-> **Stand-in data, for layout only.** The diffusion-weighted images on this page are synthetic test data, not the DiSCo phantom's signal. The fibre strands are real. The phantom's own stored frames replace the test data when they are delivered, and this notice then disappears.
+**What is real here.** These views were computed once from the stored simulation of the DiSCo phantom; nothing here is simulated in your browser.
 <!-- disco-status:end -->
 
 **How the page works.** Nothing here is simulated in your browser. The page reads stored frames, one every 10°, cut into three central slices and packed by

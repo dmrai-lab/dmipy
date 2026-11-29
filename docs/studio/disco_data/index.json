@@ -2,8 +2,14 @@
  "schema": "disco-viewer-page/1",
  "provenance": {
   "schema": "disco-viewer-frames/1",
-  "stand_in": true,
-  "stand_in_note": "SYNTHETIC analytic signal on made-up bundles. Same keys and shapes as the real delivery; no number here is DiSCo's.",
+  "not_available": [
+   {
+    "what": "fixed/se/pgse/b3094",
+    "reason": "the card states no per-voxel standard error"
+   }
+  ],
+  "split_half_floor_meaning": "fixed/split_half_floor/pgse/b3094 is the per-voxel split-half floor the layout's own reader returns with every image: dmipy-replay's time-segment reader computes, per voxel, floor = 0.5 * max over the measurements of that class's replay of |S_a - S_b|, where S_a and S_b are the voxel's signal from its two half-walks (the two split halves of the stored walk; a voxel's rows alternate between its two split halves; the per-voxel weight sums are (n_vox, 2)) -- half the absolute difference of the voxel's signal from its two half-walks, the maximum over the measurements of that class's replay. It is not a standard error: it is the disagreement of the two half-walks of the finite walker set, the per-voxel statement about noise from the finite number of walkers. Card: dataset SubstrateCommons/disco-time-segments, layout disco, revision a38679f061f1487b6688ebb37b7ee949da000ea3, manifest sha256 0fe044fd6963de74c6174276e35dd2ddc219d9d4ef2a476df0150ada48e23ef9.",
+  "stand_in": false,
   "grid": {
    "shape": [
     40,
@@ -15,7 +21,7 @@
    "frame": "phantom"
   },
   "rotation": {
-   "axis_phantom": "z (to be confirmed with the real frames)",
+   "axis_phantom": "z",
    "angles_deg": [
     0.0,
     10.0,
@@ -60,11 +66,32 @@
   "units": {
    "signal": "S/S0, dimensionless",
    "b": "s/mm^2",
-   "se": "standard error of S/S0",
    "s0": "arbitrary, max 1"
-  }
+  },
+  "envelope": {
+   "b_max": null,
+   "G_max": 0.5,
+   "rho2_over_D_max": 5000.0,
+   "B0_chi_max_T": 1.4e-06,
+   "B0_max_T": 7.0,
+   "bound": "scanner_class",
+   "scanner": "connectome_2"
+  },
+  "pack": {
+   "dataset_repo": "SubstrateCommons/disco-time-segments",
+   "layout": "disco",
+   "revision": "a38679f061f1487b6688ebb37b7ee949da000ea3",
+   "manifest_sha256": "0fe044fd6963de74c6174276e35dd2ddc219d9d4ef2a476df0150ada48e23ef9"
+  },
+  "engine": {
+   "numpy": "2.5.5",
+   "dmipy-replay": "0.2.0",
+   "dmipy-analytic": "3.0.0",
+   "jax": "0.10.2"
+  },
+  "outside_envelope": []
  },
- "stand_in": true,
+ "stand_in": false,
  "limits": null,
  "angles_deg": [
   0.0,
@@ -129,7 +156,7 @@
    "key": "rot/pgse/b1000",
    "acq": "pgse",
    "b": 1000,
-   "b_true": 1000.0,
+   "b_true": 1000.0000382978849,
    "n_angles": 36,
    "offset": 0,
    "label": "PGSE, linear"
@@ -138,7 +165,7 @@
    "key": "rot/pgse/b1925",
    "acq": "pgse",
    "b": 1925,
-   "b_true": 1925.0,
+   "b_true": 1924.999975835671,
    "n_angles": 36,
    "offset": 172800,
    "label": "PGSE, linear"
@@ -147,7 +174,7 @@
    "key": "rot/pgse/b3094",
    "acq": "pgse",
    "b": 3094,
-   "b_true": 3094.0,
+   "b_true": 3090.9998393462165,
    "n_angles": 36,
    "offset": 345600,
    "label": "PGSE, linear"
@@ -156,7 +183,7 @@
    "key": "rot/ogse/b1000",
    "acq": "ogse",
    "b": 1000,
-   "b_true": 1000.0,
+   "b_true": 1000.0000134904516,
    "n_angles": 36,
    "offset": 518400,
    "label": "OGSE, linear"
@@ -165,7 +192,7 @@
    "key": "rot/ogse/b1925",
    "acq": "ogse",
    "b": 1925,
-   "b_true": 1925.0,
+   "b_true": 1924.9999992201263,
    "n_angles": 36,
    "offset": 691200,
    "label": "OGSE, linear"
@@ -174,7 +201,7 @@
    "key": "rot/ogse/b3094",
    "acq": "ogse",
    "b": 3094,
-   "b_true": 3094.0,
+   "b_true": 3094.0000152116127,
    "n_angles": 36,
    "offset": 864000,
    "label": "OGSE, linear"
@@ -183,7 +210,7 @@
    "key": "rot/planar/b1000",
    "acq": "planar",
    "b": 1000,
-   "b_true": 1000.0,
+   "b_true": 999.999999961503,
    "n_angles": 36,
    "offset": 1036800,
    "label": "planar b-tensor"
@@ -192,7 +219,7 @@
    "key": "rot/planar/b1925",
    "acq": "planar",
    "b": 1925,
-   "b_true": 1925.0,
+   "b_true": 1925.0000198919722,
    "n_angles": 36,
    "offset": 1209600,
    "label": "planar b-tensor"
@@ -201,7 +228,7 @@
    "key": "rot/planar/b3094",
    "acq": "planar",
    "b": 3094,
-   "b_true": 3094.0,
+   "b_true": 3094.0000028621503,
    "n_angles": 36,
    "offset": 1382400,
    "label": "planar b-tensor"
@@ -210,7 +237,7 @@
    "key": "fixed/spherical/b1000",
    "acq": "spherical",
    "b": 1000,
-   "b_true": 1000.0,
+   "b_true": 1000.0000186006326,
    "n_angles": 1,
    "offset": 1555200,
    "label": "spherical b-tensor"
@@ -219,7 +246,7 @@
    "key": "fixed/spherical/b1925",
    "acq": "spherical",
    "b": 1925,
-   "b_true": 1925.0,
+   "b_true": 1924.9999690073273,
    "n_angles": 1,
    "offset": 1560000,
    "label": "spherical b-tensor"
@@ -228,7 +255,7 @@
    "key": "fixed/spherical/b3094",
    "acq": "spherical",
    "b": 3094,
-   "b_true": 3094.0,
+   "b_true": 3093.9999380966037,
    "n_angles": 1,
    "offset": 1564800,
    "label": "spherical b-tensor"
@@ -238,8 +265,8 @@
  "frames": {
   "file": "frames.bin",
   "bytes": 1569600,
-  "sha256": "aa4f83a9f3565a9056ec21acfe1f14e7b4bc394423a499ae9a5c561b08114f3f",
-  "source_sha256": "97523e9fb4ebd4a533c46610fa50f896bd4b5c68e3818e5955d5dc430e04ebf0"
+  "sha256": "3fd866da6421221f808e2f0b6b5b2c0182e64fe9e7613939b4910c33d7cde847",
+  "source_sha256": "25b4fdbbc384dcad1ff79c493d6f8f23a9f6c19b4a509656d1c24651e809ad61"
  },
  "strands": {
   "file": "strands.bin",
