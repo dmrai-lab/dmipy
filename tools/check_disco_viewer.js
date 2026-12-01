@@ -156,7 +156,7 @@ async function load(mutate) {
     if (!n) { pass(`${acq} b${b}: absent from this delivery, skipped`); continue; }
     if (!(d90min > 8)) fail(`${acq} b${b}: 0° and 90° look the same in some combination (min over combinations of max pixel diff ${d90min})`);
     // only the one-direction (linear) encodings must repeat at the half turn with the field off; the planar series
-    // has period 360° (the lead, 29 Nov 2026), and with the field on B0 turning makes no such promise
+    // has period 360°, and with the field on B0 turning makes no such promise
     const half = acq !== 'planar';
     if (half && !(d180off <= 1)) fail(`${acq} b${b}: field off, 180° does not repeat 0° (max ${d180off} quanta)`);
     if (d90min > 8 && (!half || d180off <= 1)) pass(`${acq} b${b}: 0° vs 90° pixel diff >= ${d90min} in every combination; 0° vs 180° max ${d180off} quanta field off, ${d180on} field on (not required)`);
