@@ -77,8 +77,8 @@
  <p id="cap"></p>
  <div id="viz">
   <div class="card">
-   <div class="ttl"><b>Fibre strands</b>, turning about the vertical axis</div>
-   <canvas id="c3" width="560" height="560" aria-label="the phantom's fibre strands, rotating"></canvas>
+   <div class="ttl"><b>Fibre strands</b>, turning about the vertical axis <span class="hint">· swipe to spin</span></div>
+   <canvas id="c3" width="560" height="560" style="touch-action:pan-y" aria-label="the phantom's fibre strands, rotating; swipe sideways to spin"></canvas>
    <div class="lg">colour = direction along the phantom's own axes: <span style="color:#ff6b6b">x red</span>,
     <span style="color:#6bff8f">y green</span>, <span style="color:#7aa2ff">z blue</span>. Framed planes = the three slices.</div>
   </div>
@@ -272,7 +272,29 @@
  $('#ang').addEventListener('input', e => { S.deg = Number(e.target.value); S.playing = false; $('#play').textContent = 'play'; render(); });
  $('#play').addEventListener('click', () => { S.playing = !S.playing; $('#play').textContent = S.playing ? 'pause' : 'play'; S.last = null; });
  const DEG_PER_S = 8;
- function tick(t) { if (S.playing) { if (S.last !== null) S.deg = (S.deg + DEG_PER_S * (t - S.last) / 1000) % 360; S.last = t; render(); } else S.last = null;
+ // Swipe to spin: dragging across the strands turns the phantom under the finger; letting go flings it, and the extra
+ // speed fades back to the steady turn (or to rest when paused). Only the displayed angle changes: frames, as ever.
+ const SPIN = { drag: false, x: 0, t: 0, vel: 0, extra: 0, DEG_PER_PX: 0.9, MAX: 720, FADE_S: 1.5 };
+ const wrap = d => ((d % 360) + 360) % 360;
+ function spinBy(dx) { const w = c3.clientWidth || c3.width; S.deg = wrap(S.deg + dx * SPIN.DEG_PER_PX * 400 / w); }
+ if (c3.addEventListener) {
+   c3.style.cursor = 'grab';
+   c3.addEventListener('pointerdown', e => { SPIN.drag = true; SPIN.x = e.clientX; SPIN.t = e.timeStamp; SPIN.vel = 0; SPIN.extra = 0;
+     c3.style.cursor = 'grabbing'; if (c3.setPointerCapture) try { c3.setPointerCapture(e.pointerId); } catch (_) {} });
+   c3.addEventListener('pointermove', e => { if (!SPIN.drag) return; const dx = e.clientX - SPIN.x, dt = Math.max(1, e.timeStamp - SPIN.t);
+     const before = S.deg; spinBy(dx); let dd = S.deg - before; if (dd > 180) dd -= 360; if (dd < -180) dd += 360;
+     SPIN.vel = 0.6 * SPIN.vel + 0.4 * (dd * 1000 / dt); SPIN.x = e.clientX; SPIN.t = e.timeStamp; render(); });
+   const up = e => { if (!SPIN.drag) return; SPIN.drag = false; c3.style.cursor = 'grab';
+     if (e && e.timeStamp - SPIN.t > 120) SPIN.vel = 0;          // held still before letting go: no fling
+     SPIN.extra = Math.max(-SPIN.MAX, Math.min(SPIN.MAX, SPIN.vel - (S.playing ? DEG_PER_S : 0))); S.last = null; };
+   c3.addEventListener('pointerup', up); c3.addEventListener('pointercancel', up); c3.addEventListener('lostpointercapture', up);
+ }
+ function tick(t) {
+   const moving = !SPIN.drag && (S.playing || SPIN.extra !== 0);
+   if (moving) { if (S.last !== null) { const dt = Math.min(0.1, (t - S.last) / 1000);
+       S.deg = wrap(S.deg + ((S.playing ? DEG_PER_S : 0) + SPIN.extra) * dt);
+       SPIN.extra *= Math.exp(-dt / SPIN.FADE_S); if (Math.abs(SPIN.extra) < 0.5) SPIN.extra = 0; }
+     S.last = t; render(); } else S.last = null;
    if (window.requestAnimationFrame) window.requestAnimationFrame(tick); }
  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { S.playing = false; $('#play').textContent = 'play'; } } catch (e) {}
  if (window.addEventListener) window.addEventListener('resize', () => render());
