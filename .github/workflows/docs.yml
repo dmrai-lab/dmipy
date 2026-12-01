@@ -62,4 +62,8 @@ jobs:
       # --- Deploy the combined artifact ---
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
+      # The artifact can take a few seconds to become visible to the Pages API after upload; deploying at once
+      # has failed with "No artifacts named github-pages" (and re-running the job then finds two). Wait, then deploy.
+      - name: Let the artifact register
+        run: sleep 20
       - uses: actions/deploy-pages@v4
