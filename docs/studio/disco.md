@@ -11,6 +11,29 @@ difference view shows each combination minus diffusion only.
 
 <p style="margin:.8em 0"><a href="../disco.html" target="_blank" rel="noopener"><strong>Open full-screen ↗</strong></a> &nbsp;·&nbsp; runs in your browser.</p>
 
+<div id="live" style="margin:1.2em 0;padding:.9em 1em;border:1px solid #2a2f3a;border-radius:8px">
+<p style="margin:0 0 .6em"><strong>Run a protocol of your own, live.</strong> The frames above are stored. The DiSCo replay Space on
+Hugging Face replays the same simulation for any acquisition you set, all the way to a tractogram. It runs on Hugging Face,
+not here, and may take a few minutes to wake if nobody has used it recently.</p>
+<p style="margin:0"><button id="liveBtn" type="button" style="padding:.45em .9em;border-radius:6px;border:1px solid #4a5263;background:#1b2130;color:#e6e9ef;cursor:pointer;font:inherit">Open the live Space here ↓</button>
+&nbsp;·&nbsp; <a href="https://huggingface.co/spaces/rfick/disco-replay" target="_blank" rel="noopener">open it on Hugging Face ↗</a></p>
+<div id="liveFrame"></div>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("liveBtn"), box = document.getElementById("liveFrame");
+  if (!btn || !box) return;
+  btn.addEventListener("click", function () {
+    if (box.firstChild) return;
+    var f = document.createElement("iframe");
+    f.src = "https://rfick-disco-replay.hf.space"; f.title = "DiSCo replay Space (live)";
+    f.setAttribute("allow", "clipboard-write"); f.loading = "eager";
+    f.style.cssText = "width:100%;height:1400px;border:1px solid #2a2f3a;border-radius:8px;margin-top:.8em";
+    box.appendChild(f); btn.textContent = "Live Space loaded below"; btn.disabled = true;
+  });
+})();
+</script>
+
 <!-- disco-status:begin (written by tools/gen_disco_viewer.py from the manifest's stand_in flag; do not edit) -->
 **What is real here.** These views were computed once from the stored simulation of the DiSCo phantom; nothing here is simulated in your browser.
 <!-- disco-status:end -->
