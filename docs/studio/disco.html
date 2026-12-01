@@ -23,7 +23,7 @@
  .sl.big canvas{max-width:300px;margin:0 auto}
  #ctl{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:14px;margin:0 0 12px}
  .grp h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;font-weight:500}
- .seg{display:grid;gap:4px} .seg.n4{grid-template-columns:repeat(4,1fr)} .seg.n3{grid-template-columns:repeat(3,1fr)}
+ .seg{display:grid;gap:4px} .seg.n4{grid-template-columns:repeat(4,1fr)} .seg.n5{grid-template-columns:repeat(5,1fr)} .seg.n3{grid-template-columns:repeat(3,1fr)}
  .seg button,.btn{background:var(--surface);color:var(--mut);border:1px solid var(--border);border-radius:6px;padding:8px 4px;font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation}
  .seg button.on{background:var(--acc2);color:#07090f;border-color:var(--acc2);font-weight:600}
  .seg button small{display:block;font-size:10px;font-weight:400;opacity:.8}
@@ -35,6 +35,12 @@
  #cap{font-size:12px;color:#dfe6f2;margin:0 0 10px;min-height:1.5em}
  #scale{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut);margin-top:8px}
  #scale i{flex:0 0 120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#000,#fff)}
+ #scale i.div{background:linear-gradient(90deg,#3f78ff,#6e6e6e 50%,#ff8a3d)}
+ #scaleNote{font-size:10.5px;color:var(--mut);margin-top:3px;min-height:1.3em}
+ #tiers{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 8px}
+ #tiers button{background:var(--surface);color:var(--mut);border:1px solid var(--border);border-radius:6px;padding:6px 9px;font:inherit;font-size:11.5px;cursor:pointer;touch-action:manipulation}
+ #tiers button.on{background:var(--acc);color:#07090f;border-color:var(--acc);font-weight:600}
+ #tiers button#diff{margin-left:auto} #tiers button#diff.on{background:var(--warn);border-color:var(--warn)}
  .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
  .notes p{margin:0 0 8px;font-size:12px;color:#c7cdd8} .notes a{color:var(--acc2)}
  #limits{white-space:pre-wrap;font-size:12px;color:#c7cdd8}
@@ -50,15 +56,16 @@
 <div id="wrap">
  <h1>The DiSCo phantom in a virtual scanner</h1>
  <p class="sub">The phantom turns slowly in the scanner while the measurement stays put. Left, its fibre strands; right, the
-  diffusion-weighted signal on three slices through its centre, which turn with it. Choose the pulse and the b-value.</p>
+  signal on three slices through its centre, which turn with it. Choose the pulse, the b-value and the effects.</p>
  <div id="banner" role="alert">STAND-IN DATA — not DiSCo; layout test only</div>
  <div id="ctl">
   <div class="grp"><h2>Pulse</h2>
-   <div class="seg n4" id="acq">
+   <div class="seg n5" id="acq">
     <button data-a="pgse" class="on">pulsed<small>PGSE</small></button>
     <button data-a="ogse">oscillating<small>OGSE</small></button>
     <button data-a="planar">planar<small>b-tensor</small></button>
     <button data-a="spherical">spherical<small>b-tensor</small></button>
+    <button data-a="s0">b = 0<small>no gradient</small></button>
    </div></div>
   <div class="grp"><h2>b-value, s/mm²</h2>
    <div class="seg n3" id="bval"><button data-b="1000" class="on">1000</button><button data-b="1925">1925</button><button data-b="3094">3094</button></div>
@@ -76,18 +83,28 @@
     <span style="color:#6bff8f">y green</span>, <span style="color:#7aa2ff">z blue</span>. Framed planes = the three slices.</div>
   </div>
   <div class="card">
+   <div id="tiers" role="group" aria-label="effects in the simulation">
+    <button data-t="R" class="on" aria-pressed="true">Relaxation</button>
+    <button data-t="C" class="on" aria-pressed="true">Wall contact</button>
+    <button data-t="F" class="on" aria-pressed="true">Myelin field</button>
+    <button id="diff" aria-pressed="false">difference with diffusion only</button>
+   </div>
    <div id="slices">
     <div class="sl ax big"><div class="ttl"><b class="ax">across the axis</b> — turns with the phantom</div><canvas id="sAx" width="360" height="360"></canvas></div>
     <div class="sl xz"><div class="ttl"><b class="xz">along the axis</b> (x–z plane)</div><canvas id="sXz" width="240" height="240"></canvas></div>
     <div class="sl yz"><div class="ttl"><b class="yz">along the axis</b> (y–z plane)</div><canvas id="sYz" width="240" height="240"></canvas></div>
    </div>
-   <div id="scale"><span>S/S<sub>0</sub> 0</span><i></i><span id="scaleTop"></span></div>
+   <div id="scale"><span id="scaleLo">S/M<sub>0</sub> 0</span><i id="scaleBar"></i><span id="scaleTop"></span></div>
+   <div id="scaleNote"></div>
   </div>
  </div>
  <div class="notes">
   <div class="card">
    <p><b id="realtext"></b>
     Each image is a stored frame, one every 10°; between frames the page shows the nearest one.</p>
+   <p>Gradient and main field are both fixed in the scanner while the phantom turns: the field (B0) at 7 T across the axis of rotation.</p>
+   <p>Inside the published DiSCo mask, the b = 0 signal with the myelin field on changes over the turn by a median 0.005 of M0, about 1.5 % of the voxel's own b = 0 signal (5th to 95th percentile: 0.0008 to 0.011 of M0).</p>
+   <p>Voxels that hold water but lie outside the published DiSCo mask are shown at 40 % brightness, not hidden.</p>
    <p>To run other acquisitions on the phantom yourself, use the public
     <a id="spaceLink" href="https://huggingface.co/spaces/rfick/disco-replay" target="_blank" rel="noopener">DiSCo replay Space on Hugging Face</a>.</p>
    <p id="credit">Strands: the DiSCo phantom's published fibre trajectories, a fixed random subset drawn here.
@@ -106,30 +123,43 @@
  const N = IX.grid, NN = N * N, NA = IX.angles_deg.length, STEP = 360 / NA;
  const Q = IX.quant;
  // ---- frames ----
- const setOf = (acq, b) => IX.sets.find(s => s.acq === acq && s.b === b);
+ const TIERS = [['R', 'relaxation', 'Relaxation'], ['C', 'contact', 'Wall contact'], ['F', 'field', 'Myelin field']];
+ const comboOf = st => `r${st.R ? 1 : 0}c${st.C ? 1 : 0}f${st.F ? 1 : 0}`;
+ const bOf = (acq, b) => (acq === 's0' ? 0 : b);   // b = 0 has no shell
+ const setOf = (acq, b, combo) => IX.sets.find(s => s.combo === (combo || comboOf(S)) && s.acq === acq && s.b === bOf(acq, b));
+ const ROI = new Uint8Array(await (await fetch('disco_data/' + IX.roi.file)).arrayBuffer());
+ const roiOf = sl => ROI.subarray(IX.slices.indexOf(sl) * NN, (IX.slices.indexOf(sl) + 1) * NN);
+ const DIM = 0.4;   // inside the walker mask, outside the published DiSCo mask
  // a setting the delivery leaves out (beyond the scanner's gradient) is listed in IX.absent and greyed out
  const absentOf = (acq, b) => (IX.absent || []).find(a => a.acq === acq && a.shell === b);
  const BEYOND = "beyond this scanner's gradient";
- const fmtB = v => (Math.round(v) === v ? String(v) : v.toFixed(1));
+ const fmtB = v => String(Math.round(v));   // the true b, to the nearest s/mm² (e.g. 3091 on the 3094 shell)
  const why = a => { const o = a.outside_envelope || {}, t = v => (typeof v === 'object' ? JSON.stringify(v) : String(v));
    return [o.figure !== undefined && 'needs ' + t(o.figure), o.limit !== undefined && 'limit ' + t(o.limit)].filter(Boolean).join(', '); };
- const slice = (acq, b, ai, sl) => { const s = setOf(acq, b); const a = s.n_angles === 1 ? 0 : ai;
+ const slice = (acq, b, ai, sl, combo) => { const s = setOf(acq, b, combo); const a = s.n_angles === 1 ? 0 : ai;
    const o = s.offset + (a * 3 + IX.slices.indexOf(sl)) * NN; return FR.subarray(o, o + NN); };
- const value = (acq, b, ai, sl, row, col) => { const q = slice(acq, b, ai, sl)[row * N + col]; return q === Q.masked ? NaN : (q - Q.offset) / Q.scale; };
- const winTop = {};   // a fixed window per set, so the images are comparable across angles
- for (const s of IX.sets) { const h = new Uint32Array(256); const end = s.offset + s.n_angles * 3 * NN;
-   for (let i = s.offset; i < end; i++) h[FR[i]]++; let tot = 0; for (let q = 1; q < 256; q++) tot += h[q];
-   let acc = 0, top = 255; for (let q = 1; q < 256; q++) { acc += h[q]; if (acc >= 0.995 * tot) { top = q; break; } }
-   winTop[s.key] = Math.max(top, 2); }
+ const value = (acq, b, ai, sl, row, col, combo) => { const q = slice(acq, b, ai, sl, combo)[row * N + col]; return q === Q.masked ? NaN : (q - Q.offset) / Q.scale; };
+ // the difference with diffusion only: stored frame minus stored frame, in quanta; NaN where either is outside the mask
+ const diffSlice = (acq, b, ai, sl, combo) => { const A = slice(acq, b, ai, sl, combo), B = slice(acq, b, ai, sl, IX.reference), D = new Float32Array(NN);
+   for (let i = 0; i < NN; i++) D[i] = (A[i] === Q.masked || B[i] === Q.masked) ? NaN : A[i] - B[i]; return D; };
+ const winOf = (acq, b) => IX.windows[acq + '|' + bOf(acq, b)];   // fixed per pulse x b: every angle, every combination
+ const dwinOf = (acq, b, combo) => IX.diff_windows[(combo || comboOf(S)) + '|' + acq + '|' + bOf(acq, b)];
  const off = {}, images = {};
  for (const sl of IX.slices) { const c = document.createElement('canvas'); c.width = N; c.height = N; off[sl] = c; }
- function paint(sl, data, top) {   // a slice into its offscreen canvas; rows flipped so the second axis points up
-   const c = off[sl], ctx = c.getContext('2d'), im = ctx.createImageData(N, N), d = im.data;
+ function paint(sl, data, top, diffW) {   // a slice into its offscreen canvas; rows flipped so the second axis points up
+   const c = off[sl], ctx = c.getContext('2d'), im = ctx.createImageData(N, N), d = im.data, roi = roiOf(sl);
    for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
-     const q = data[r * N + k], o = 4 * ((N - 1 - r) * N + k);
-     if (q === Q.masked) { d[o + 3] = 0; continue; }
-     const t = Math.min(1, (q - 1) / (top - 1)), g = Math.round(255 * Math.pow(t, 0.9));
-     d[o] = g; d[o + 1] = Math.round(g * 0.97); d[o + 2] = Math.round(g * 0.92); d[o + 3] = 255; }
+     const i = r * N + k, o = 4 * ((N - 1 - r) * N + k), dim = roi[i] ? 1 : DIM;
+     let R, G, B;
+     if (diffW) {   // diverging: blue below 0, grey at 0, orange above
+       const v = data[i]; if (v !== v) { d[o + 3] = 0; continue; }
+       const t = Math.max(-1, Math.min(1, v / diffW)), u = Math.abs(t), e = t < 0 ? [63, 120, 255] : [255, 138, 61];
+       R = 110 + (e[0] - 110) * u; G = 110 + (e[1] - 110) * u; B = 110 + (e[2] - 110) * u;
+     } else {
+       const q = data[i]; if (q === Q.masked) { d[o + 3] = 0; continue; }
+       const t = Math.min(1, (q - 1) / (top - 1)), g = 255 * Math.pow(t, 0.9); R = g; G = g * 0.97; B = g * 0.92;
+     }
+     d[o] = Math.round(R * dim); d[o + 1] = Math.round(G * dim); d[o + 2] = Math.round(B * dim); d[o + 3] = 255; }
    ctx.putImageData(im, 0, 0); images[sl] = d; }
  // ---- strands ----
  const nS = IX.strands.n, cnt = new Uint16Array(SB, 0, nS), nP = IX.strands.n_points;
@@ -187,37 +217,58 @@
    const k = th === null ? 0.96 : 0.70;   // a turning square needs room for its diagonal
    ctx.translate(W / 2, W / 2); if (th !== null) ctx.rotate(-th); ctx.drawImage(src, -W * k / 2, -W * k / 2, W * k, W * k); ctx.setTransform(1, 0, 0, 1, 0, 0); drawOps++; }
  // ---- state ----
- const S = { acq: 'pgse', b: 1000, deg: 0, playing: true, last: null };
- const LABEL = { pgse: 'pulsed gradients (PGSE)', ogse: 'oscillating gradients (OGSE)', planar: 'a planar b-tensor', spherical: 'a spherical b-tensor' };
+ const S = { acq: 'pgse', b: 1000, deg: 0, playing: true, last: null, R: true, C: true, F: true, diff: false };
+ const LABEL = { pgse: 'pulsed gradients (PGSE)', ogse: 'oscillating gradients (OGSE)', planar: 'a planar b-tensor', spherical: 'a spherical b-tensor', s0: 'no gradient (b = 0)' };
+ const SHORT = { pgse: 'PGSE', ogse: 'OGSE', planar: 'planar', spherical: 'spherical' };
+ function diffLabel() {   // 'effect of X' only when the combination differs from diffusion only in X alone
+   const on = TIERS.filter(t => S[t[0]]);
+   return 'difference with diffusion only' + (on.length === 1 ? ` = effect of ${on[0][2].toLowerCase()}` : on.length === 0 ? ' (this is diffusion only: zero everywhere)' : ''); }
  const frameOf = deg => ((Math.round(deg / STEP) % NA) + NA) % NA;
  let shown = null;
  function render() {
    [c3, $('#sAx'), $('#sXz'), $('#sYz')].forEach(fit);
-   if (!setOf(S.acq, S.b)) { const ok = IX.sets.find(s => s.acq === S.acq) || IX.sets[0]; S.acq = ok.acq; S.b = ok.b; }
+   if (!setOf(S.acq, S.b)) { const ok = IX.sets.find(s => s.combo === comboOf(S) && s.acq === S.acq) || IX.sets[0]; S.acq = ok.acq; if (ok.acq !== 's0') S.b = ok.b; }
    syncButtons();
-   const ai = frameOf(S.deg), th = S.deg * Math.PI / 180, set = setOf(S.acq, S.b), key = set.key + '|' + (set.n_angles === 1 ? 0 : ai);
-   if (key !== shown) { const top = winTop[set.key]; for (const sl of IX.slices) paint(sl, slice(S.acq, S.b, ai, sl), top); shown = key;
-     $('#scaleTop').textContent = ((top - 1) / Q.scale).toFixed(2); }
+   const ai = frameOf(S.deg), th = S.deg * Math.PI / 180, set = setOf(S.acq, S.b), combo = comboOf(S);
+   const key = [combo, set.key, set.n_angles === 1 ? 0 : ai, S.diff].join('|');
+   if (key !== shown) { const w = winOf(S.acq, S.b), dw = dwinOf(S.acq, S.b);
+     for (const sl of IX.slices) S.diff ? paint(sl, diffSlice(S.acq, S.b, ai, sl), 0, dw.q) : paint(sl, slice(S.acq, S.b, ai, sl), w.top_q, 0);
+     shown = key;
+     const what = S.acq === 's0' ? 'b = 0' : `${SHORT[S.acq]} b = ${S.b}`;
+     $('#scaleBar').className = S.diff ? 'div' : '';
+     if (S.diff) { $('#scaleLo').textContent = '−' + dw.value.toFixed(3); $('#scaleTop').textContent = '+' + dw.value.toFixed(3);
+       $('#scaleNote').textContent = `${diffLabel()}: S/M0 of this combination minus S/M0 with all three effects off, same pulse, b and angle. Window ±${dw.value.toFixed(3)}, fixed for this combination and ${what} over every angle.`; }
+     else { $('#scaleLo').innerHTML = 'S/M<sub>0</sub> 0'; $('#scaleTop').textContent = w.top.toFixed(2);
+       $('#scaleNote').textContent = `Window S/M0 0 to ${w.top.toFixed(2)}, fixed for ${what} over every angle and every combination of effects.`; } }
    draw3(th, S.acq);
    blit($('#sAx'), off.axial, th); blit($('#sXz'), off.xz, null); blit($('#sYz'), off.yz, null);
    $('#angV').textContent = Math.round(S.deg) + '°'; $('#ang').value = String(Math.round(S.deg) % 360);
-   $('#readout').innerHTML = `${LABEL[S.acq]}, b = ${fmtB(set.b_true ?? set.b)} s/mm² · stored frame shown: <span class="val">${(ai * STEP).toFixed(0)}°</span>`;
-   $('#cap').textContent = S.acq === 'spherical'
-     ? 'A spherical b-tensor measures every direction equally, so turning the phantom changes nothing it measures: the image is the same at every angle.'
+   const tiers = TIERS.map(t => `${t[2].toLowerCase()} ${S[t[0]] ? 'on' : 'off'}`).join(', ');
+   $('#readout').innerHTML = `${LABEL[S.acq]}${S.acq === 's0' ? '' : `, b = ${fmtB(set.b_true ?? set.b)} s/mm²`} · ${tiers} · stored frame shown: <span class="val">${(ai * STEP).toFixed(0)}°</span>`;
+   const turns = set.n_angles > 1;
+   $('#cap').textContent = (S.acq === 'spherical' || S.acq === 's0')
+     ? (turns ? 'With the myelin field on, the main field stays fixed in the scanner while the phantom turns, so even this image changes with the angle.'
+              : (S.acq === 's0' ? 'With no gradient and the myelin field off, nothing measured here has a direction: the image is the same at every angle.'
+                                : 'A spherical b-tensor measures every direction equally, so turning the phantom changes nothing it measures: the image is the same at every angle.'))
      : 'The measurement keeps its direction in the scanner while the phantom turns, so what each voxel shows changes with the angle.';
  }
  function syncButtons() {
    for (const o of $('#acq').querySelectorAll('button')) { const a = o.dataset.a, none = !IX.sets.some(s => s.acq === a);
      o.disabled = none; o.title = none ? BEYOND : ''; o.classList.toggle('on', a === S.acq); }
    const notes = [];
-   for (const o of $('#bval').querySelectorAll('button')) { const b = Number(o.dataset.b), ab = absentOf(S.acq, b);
-     o.disabled = !!ab; o.title = ab ? BEYOND : ''; o.classList.toggle('on', b === S.b);
+   const s0 = S.acq === 's0';
+   for (const o of $('#bval').querySelectorAll('button')) { const b = Number(o.dataset.b), ab = !s0 && absentOf(S.acq, b);
+     o.disabled = s0 || !!ab; o.title = s0 ? 'b = 0: no gradient' : ab ? BEYOND : ''; o.classList.toggle('on', !s0 && b === S.b);
      o.innerHTML = ab ? `${b}<small>${BEYOND}</small>` : String(b);
      if (ab) notes.push(`b ${b}: ${BEYOND}${why(ab) ? ' (' + why(ab) + ')' : ''}.`); }
+   for (const o of $('#tiers').querySelectorAll('button')) { const on = o.dataset.t ? !!S[o.dataset.t] : S.diff;
+     o.classList.toggle('on', on); if (o.setAttribute) o.setAttribute('aria-pressed', String(on)); }
    $('#bnote').textContent = notes.join(' '); }
  function seg(id, attr, on) { const p = $(id); for (const b of p.querySelectorAll('button')) b.addEventListener('click', () => {
    if (b.disabled) return; on(b.dataset[attr]); render(); }); }
  seg('#acq', 'a', v => { S.acq = v; }); seg('#bval', 'b', v => { S.b = Number(v); });
+ for (const b of $('#tiers').querySelectorAll('button')) b.addEventListener('click', () => {
+   if (b.dataset.t) S[b.dataset.t] = !S[b.dataset.t]; else S.diff = !S.diff; render(); });
  $('#ang').addEventListener('input', e => { S.deg = Number(e.target.value); S.playing = false; $('#play').textContent = 'play'; render(); });
  $('#play').addEventListener('click', () => { S.playing = !S.playing; $('#play').textContent = S.playing ? 'pause' : 'play'; S.last = null; });
  const DEG_PER_S = 8;
@@ -230,12 +281,12 @@
  $('#realtext').textContent = IX.stand_in
    ? "These images are synthetic stand-in data for testing the layout, not the DiSCo phantom's signal; the strands are real. Nothing here is simulated in your browser."
    : 'These views were computed once from the stored simulation; nothing here is simulated in your browser.';
- $('#limits').textContent = (IX.limits ? String(IX.limits) : 'Arrives with the real frames: this panel will quote the dataset card in its own words.')
+ $('#limits').textContent = (IX.limits ? String(IX.limits) : 'The dataset card\'s own statement of these limits is being added; until then, see the card on Hugging Face.')
    + (IX.absent || []).map(a => `\n\nNot shown: ${LABEL[a.acq] || a.acq} at b ${a.shell}, ${BEYOND}${why(a) ? ' (' + why(a) + ')' : ''}.`).join('');
  if (IX.space) $('#spaceLink').href = IX.space;
  render();
  if (window.requestAnimationFrame) window.requestAnimationFrame(tick);
- window.__disco = { index: IX, slice, value, images, frameOf, render, state: S, winTop, drawOps: () => drawOps,
+ window.__disco = { index: IX, slice, value, diffSlice, diffLabel, comboOf, images, frameOf, render, state: S, winOf, dwinOf, drawOps: () => drawOps,
    set(o) { Object.assign(S, o); render(); } };
 })().catch(e => { console.error('disco viewer:', e); const b = document.querySelector('#banner'); if (b) { b.textContent = 'The viewer could not load its data.'; b.classList.add('on'); } });
 </script>
