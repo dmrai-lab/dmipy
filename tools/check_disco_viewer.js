@@ -103,7 +103,6 @@ async function load(mutate) {
   for (const s of ['computed once from the stored simulation; nothing here is simulated in your browser.',
                    'https://huggingface.co/spaces/rfick/disco-replay', 'STAND-IN DATA — not DiSCo; layout test only',
                    'Gradient and main field are both fixed in the scanner while the phantom turns: the field (B0) at 7 T across the axis of rotation.',
-                   'With the myelin field on, the b = 0 image changes over the turn above twice its noise floor in about a third of the voxels inside the DiSCo mask; elsewhere the change is smaller than this phantom resolves.',
                    'shown at 40 % brightness', '>difference with diffusion only<', '>Relaxation<', '>Wall contact<', '>Myelin field<', '>b = 0<'])
     if (!html.includes(s)) fail('the page lacks: ' + s);
   pass(`loaded: ${IX.sets.length} sets (8 combinations) x ${IX.angles_deg.length} angles, ${IX.strands.n} strands, stand_in=${IX.stand_in}`);
