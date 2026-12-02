@@ -70,7 +70,7 @@ setImmediate(() => {
     const s = D.scans[n];
     s.b_s_per_m2.forEach((b, k) => { F.setB(b); const r = els[`r-${n}`];
       if (r.attrs['data-read'] !== s.replay[k].toFixed(3) || r.attrs['data-b'] !== String(Math.round(b / 1e6)) ||
-          !r.textContent.startsWith((100 * s.replay[k]).toFixed(1) + ' %')) { match = false; bad = `${n} ${k}: ${r.textContent}`; } });
+          r.textContent !== (100 * s.replay[k]).toFixed(1) + ' % left' || els[`rb-${n}`].textContent !== `read at b = ${Math.round(b / 1e6)}`) { match = false; bad = `${n} ${k}: ${r.textContent}`; } });
   }
   ok(match, 'the readout at each stored b is that stored read, to 3 decimals, with its b' + (bad ? ' (' + bad + ')' : ''));
   F.setB(0);

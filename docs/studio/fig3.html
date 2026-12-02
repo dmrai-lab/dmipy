@@ -51,7 +51,8 @@ function build(D) {
            `<text x="${X0}" y="${T0+15}" font-size="7.2" font-style="italic" ${F}>${SUB[n]}</text>`,
            `<line x1="${X0}" y1="${y0}" x2="${X0+PW}" y2="${y0}" stroke="${INK}" stroke-width=".4"/>`);
     for (let a = 0; a < 3; a++) o.push(`<polyline id="w-${n}-${a}" fill="none" stroke="${n === 'spherical' ? AX[a] : COL[n]}" stroke-width="1.15" points=""/>`);
-    o.push(`<text x="${X0+PW}" y="${y0+PH/2+8}" text-anchor="end" font-size="6.6" ${F} font-style="italic">40 ms</text>`);
+    o.push(`<text x="${X0+PW}" y="${y0+PH/2+8}" text-anchor="end" font-size="6.6" ${F} font-style="italic">40 ms</text>`,
+           `<text id="rb-${n}" x="${X0+PW-24}" y="${y0+PH/2+8}" text-anchor="end" font-size="6.6" ${F} font-style="italic" fill="${COL[n]}"></text>`);
     if (n === 'spherical') 'xyz'.split('').forEach((lab, a) => o.push(`<text x="${X0+4+a*14}" y="${y0+PH/2+8}" font-size="6.8" font-weight="700" ${SANS} fill="${AX[a]}">${lab}</text>`));
   });
   for (const v of [0, .25, .5, .75, 1])
@@ -93,7 +94,7 @@ function render() {
     const Sv = s.exact_dense ? interp(s.b_dense, s.exact_dense, b) : interp(s.b_s_per_m2, s.direct, b);
     const d = $(`d-${n}`); d.setAttribute('cx', fxb(Math.min(b, 3e9)).toFixed(1)); d.setAttribute('cy', fys(Sv).toFixed(1));
     const j = nearest(s.b_s_per_m2, b), r = $(`r-${n}`);
-    r.textContent = `${(100 * s.replay[j]).toFixed(1)} % at b ${Math.round(s.b_s_per_m2[j] / 1e6)}`;
+    r.textContent = `${(100 * s.replay[j]).toFixed(1)} % left`; $(`rb-${n}`).textContent = `read at b = ${Math.round(s.b_s_per_m2[j] / 1e6)}`;
     r.setAttribute('data-read', s.replay[j].toFixed(3)); r.setAttribute('data-b', String(Math.round(s.b_s_per_m2[j] / 1e6)));
   }
   const cx = fxb(Math.min(b, 3e9));
