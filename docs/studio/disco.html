@@ -52,6 +52,17 @@
    .sl.big canvas{max-width:none}
    .seg button{padding:10px 4px}
  }
+ /* ?plate=1: the compact plate for the journal's web edition (strands, three slices, pulse and b only) */
+ body.plate{background:#15110c;min-height:0} body.plate #wrap{display:flex;flex-direction:column;max-width:none;padding:3px;gap:3px}
+ body.plate h1,body.plate .sub,body.plate #cap,body.plate .notes,body.plate .lg,body.plate .ttl,body.plate #tiers,body.plate #scale,
+ body.plate #scaleNote,body.plate #readout,body.plate .grp h2,body.plate .seg button small,body.plate #ctl .grp:nth-child(3){display:none}
+ body.plate #viz{grid-template-columns:1fr;gap:3px;order:1} body.plate #ctl{order:2;grid-template-columns:1fr;gap:3px;margin:0}
+ body.plate .card{background:transparent;border:0;padding:0;border-radius:0}
+ body.plate canvas{background:#15110c;border-radius:0}
+ body.plate #slices{grid-template-columns:1fr 1fr 1fr;gap:3px} body.plate #slices .big{grid-column:auto} body.plate .sl.big canvas{max-width:none}
+ body.plate .seg{display:flex;flex-wrap:wrap;gap:2px} body.plate .seg button{flex:1 1 auto;padding:3px 2px;font-size:9px;border-radius:3px}
+ body.plate #bnote{font-size:9px;margin-top:2px}
+ body.plate #banner{font-size:9px;padding:3px;margin:0}
 </style></head><body>
 <div id="wrap">
  <h1>The DiSCo phantom in a virtual scanner</h1>
@@ -117,6 +128,7 @@
 (async function(){
  'use strict';
  const $ = s => document.querySelector(s);
+ try { if (new URLSearchParams(location.search).get('plate')) document.body.classList.add('plate'); } catch (e) {}   // the journal's compact plate
  const IX = await (await fetch('disco_data/index.json')).json();
  const FR = new Uint8Array(await (await fetch('disco_data/frames.bin')).arrayBuffer());
  const SB = await (await fetch('disco_data/strands.bin')).arrayBuffer();
