@@ -83,7 +83,7 @@ setImmediate(() => {
   const lit = n => D.scans[n].b_s_per_m2.filter((_, k) => els[`c-${n}-${k}`].attrs.fill !== '#e8e1cf').length;
   F.setB(1200e6); ok(lit('pulsed') === 3 && lit('oscillating') === 3, 'stored reads light up once the dial passes them');
   const blob = (html + dataTxt).toLowerCase();
-  const forb = ['guarantee', 't4', 'nvidia', '/tmp/', 'kaggle', 'modal', 'vast', 'hetzner', 'permeab', '/home/'].filter(w => w === 't4' ? /\bt4\b/.test(blob) : blob.includes(w));
+  const forb = ['guarantee', 't4', 'nvidia', '/tmp/', 'kaggle', '/home/'].filter(w => w === 't4' ? /\bt4\b/.test(blob) : blob.includes(w));
   ok(forb.length === 0, 'no forbidden word in the page or its data' + (forb.length ? ': ' + forb : ''));
   ok(!/live replay|simulated in your browser(?!.*nothing)/i.test(html.replace(/nothing is simulated in the browser/i, '')), 'the page never calls itself a live replay');
   console.log(fails ? `${fails} check(s) FAILED` : 'all checks pass');

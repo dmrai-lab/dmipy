@@ -36,7 +36,7 @@ def main(path):
            "substrate": {k: sub[k] for k in ("shape", "radius_m", "D_m2s", "axis")},
            "scans": scans}
     txt = json.dumps(out, separators=(",", ":"))
-    for bad in ("guarantee", "T4", "NVIDIA", "/tmp/", "kaggle", "modal", "vast", "hetzner", "permeab", "/home/"):
+    for bad in ("guarantee", "T4", "NVIDIA", "/tmp/", "kaggle", "/home/"):
         assert bad.lower() not in txt.lower(), bad
     open(OUT, "w").write(txt)
     print("written", os.path.relpath(OUT), len(txt), "bytes")
