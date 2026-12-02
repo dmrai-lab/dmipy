@@ -14,10 +14,10 @@
 <body>
 <div id="wrap">
  <h1 class="std">Three scans, one stored walk</h1>
- <svg id="fig" viewBox="0 0 420 212" role="img" aria-label="Figure 3, alive: three waveforms grow with the strength dial, and the signal each gives on the same stored walk"></svg>
+ <svg id="fig" viewBox="0 0 420 212" role="img" aria-label="Figure 3, alive: three waveforms grow as the strength rises, and the signal each gives on the same stored walk"></svg>
  <input id="dial" class="std" type="range" min="0" max="1000" value="0" aria-label="strength of the scans">
  <p class="note std" id="what"></p>
- <p class="note std">The waveforms grow with the dial: the gradient scales as the square root of b, the timing fixed. Dots run along the closed form (pulsed, oscillating) and along the walk&rsquo;s own sum (spherical); circles are the stored reads, filled once the dial has passed them; the percentages are the stored read at the nearest stored b.</p>
+ <p class="note std">The waveforms grow as the strength rises: the gradient scales as the square root of b, the timing fixed. Dots run along the closed form (pulsed, oscillating) and along the walk&rsquo;s own sum (spherical); circles are the stored reads, filled once the strength has passed them; the percentages are the stored read at the nearest stored b.</p>
 </div>
 <script>
 'use strict';
@@ -76,7 +76,7 @@ function build(D) {
   o.push(`<circle cx="${kx}" cy="${ky+30}" r="2.5" fill="${PAPER}" stroke="${INK}" stroke-width="1.1"/><text x="${kx+5}" y="${ky+32.6}" font-size="7" ${F}>read from the pack</text>`,
          `<line x1="${kx-6}" y1="${ky+40}" x2="${kx+3}" y2="${ky+40}" stroke="${INK}" stroke-width="1"/><text x="${kx+5}" y="${ky+42.6}" font-size="7" ${F}>closed form</text>`,
          `<line x1="${kx-6}" y1="${ky+50}" x2="${kx+3}" y2="${ky+50}" stroke="${INK}" stroke-width="1" stroke-dasharray="3 1.6"/><text x="${kx+5}" y="${ky+52.6}" font-size="7" ${F}>the walk&#8217;s own sum</text>`,
-         `<g id="btn" role="button" aria-label="play or pause the strength dial"><circle cx="${x0+13}" cy="${yB-12}" r="7.5" fill="${PAPER}" stroke="${INK}" stroke-width=".8"/><path id="btnI" d="" fill="${INK}"/></g>`);
+         `<g id="btn" role="button" aria-label="play or pause the rise in strength"><circle cx="${x0+13}" cy="${yB-12}" r="7.5" fill="${PAPER}" stroke="${INK}" stroke-width=".8"/><path id="btnI" d="" fill="${INK}"/></g>`);
   $('fig').innerHTML = o.join('');
 }
 
