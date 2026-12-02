@@ -53,7 +53,7 @@
    .seg button{padding:10px 4px}
  }
  /* ?plate=1: the compact plate for the journal's web edition (strands, three slices, pulse and b only) */
- body.plate{background:#15110c;min-height:0} body.plate #wrap{display:flex;flex-direction:column;max-width:none;padding:3px;gap:3px}
+ body.plate{background:#15110c;min-height:0} body.plate #wrap{display:flex;flex-direction:column;max-width:none;padding:0;gap:2px}
  body.plate h1,body.plate .sub,body.plate #cap,body.plate .notes,body.plate .lg,body.plate .ttl,body.plate #tiers,body.plate #scale,
  body.plate #scaleNote,body.plate #readout,body.plate .grp h2,body.plate .seg button small,body.plate #ctl .grp:nth-child(3){display:none}
  body.plate #viz{grid-template-columns:1fr;gap:3px;order:1} body.plate #ctl{order:2;grid-template-columns:1fr;gap:3px;margin:0}
@@ -128,7 +128,7 @@
 (async function(){
  'use strict';
  const $ = s => document.querySelector(s);
- try { if (new URLSearchParams(location.search).get('plate')) document.body.classList.add('plate'); } catch (e) {}   // the journal's compact plate
+ let PLATE = false; try { PLATE = !!new URLSearchParams(location.search).get('plate'); if (PLATE) document.body.classList.add('plate'); } catch (e) {}   // the journal's compact plate
  const IX = await (await fetch('disco_data/index.json')).json();
  const FR = new Uint8Array(await (await fetch('disco_data/frames.bin')).arrayBuffer());
  const SB = await (await fetch('disco_data/strands.bin')).arrayBuffer();
@@ -194,7 +194,7 @@
    return [cx + s * X, cy - s * (z * ce + Y * se)]; };
  let drawOps = 0;
  function draw3(th, acq) {
-   const W = c3.width, s = W / (N * 1.85), cx = W / 2, cy = W / 2 + W * 0.02, ct = Math.cos(th), st = Math.sin(th);
+   const W = c3.width, s = W / (N * (PLATE ? 1.42 : 1.85)), cx = W / 2, cy = W / 2 + W * (PLATE ? -0.03 : 0.02), ct = Math.cos(th), st = Math.sin(th);
    x3.setTransform(1, 0, 0, 1, 0, 0); x3.globalCompositeOperation = 'source-over'; x3.fillStyle = '#07090f'; x3.fillRect(0, 0, W, W);
    for (let i = 0; i < nP; i++) { const x = P[3*i], y = P[3*i+1], z = P[3*i+2], X = x * ct - y * st, Y = x * st + y * ct;
      SX[i] = cx + s * X; SY[i] = cy - s * (z * ce + Y * se); }
@@ -226,7 +226,7 @@
  // ---- slices on screen ----
  function blit(canvas, src, th) { const ctx = canvas.getContext('2d'), W = canvas.width;
    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#07090f'; ctx.fillRect(0, 0, W, W); ctx.imageSmoothingEnabled = false;
-   const k = th === null ? 0.96 : 0.70;   // a turning square needs room for its diagonal
+   const k = th === null ? 0.96 : (PLATE ? 0.92 : 0.70);   // a turning square needs room for its diagonal; the plate crops its empty corners
    ctx.translate(W / 2, W / 2); if (th !== null) ctx.rotate(-th); ctx.drawImage(src, -W * k / 2, -W * k / 2, W * k, W * k); ctx.setTransform(1, 0, 0, 1, 0, 0); drawOps++; }
  // ---- state ----
  const S = { acq: 'pgse', b: 1000, deg: 0, playing: true, last: null, R: true, C: true, F: true, diff: false };
