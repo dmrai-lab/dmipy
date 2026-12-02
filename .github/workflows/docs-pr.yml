@@ -36,6 +36,8 @@ jobs:
         run: node tools/check_signal_widget.js
       - name: The DiSCo viewer draws every stored frame and matches the stored values
         run: node tools/check_disco_viewer.js
+      - name: The journal's live Figure 3 plays back the stored reads exactly
+        run: node tools/check_fig3_live.js
       - name: The spin studio's in-browser Bloch integration agrees with dmipy-replay's propagator
         run: python tools/check_spin_studio.py
       - name: The explorer data is what the installed dmipy-replay builds
