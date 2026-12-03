@@ -54,15 +54,18 @@
  }
  /* ?plate=1: the compact plate for the journal's web edition (strands, three slices, pulse and b only) */
  body.plate{background:#15110c;min-height:0} body.plate #wrap{display:flex;flex-direction:column;max-width:none;padding:0;gap:2px}
- body.plate h1,body.plate .sub,body.plate #cap,body.plate .notes,body.plate .lg,body.plate .ttl,body.plate #tiers,body.plate #scale,
+ body.plate h1,body.plate .sub,body.plate #cap,body.plate .notes,body.plate .lg,body.plate .ttl, 
  body.plate #scaleNote,body.plate #readout,body.plate .grp h2,body.plate .seg button small,body.plate #ctl .grp:nth-child(3){display:none}
  body.plate #viz{grid-template-columns:1fr;gap:3px;order:1} body.plate #ctl{order:2;grid-template-columns:1fr;gap:3px;margin:0}
  body.plate .card{background:transparent;border:0;padding:0;border-radius:0}
- body.plate canvas{background:#15110c;border-radius:0}
+ body.plate canvas{background:#15110c;border-radius:0} body.plate #c3{aspect-ratio:1/0.8}
  body.plate #slices{grid-template-columns:1fr 1fr 1fr;gap:3px} body.plate #slices .big{grid-column:auto} body.plate .sl.big canvas{max-width:none}
  body.plate .seg{display:flex;flex-wrap:wrap;gap:2px} body.plate .seg button{flex:1 1 auto;padding:3px 2px;font-size:9px;border-radius:3px}
  body.plate #bnote{font-size:9px;margin-top:2px}
  body.plate #banner{font-size:9px;padding:3px;margin:0}
+ body.plate #tiers{gap:2px;margin:0 0 3px} body.plate #tiers button{padding:3px 4px;font-size:9px;border-radius:3px;flex:1 1 auto}
+ body.plate #tiers button#diff{margin-left:0;flex-basis:100%}
+ body.plate #scale{font-size:8.5px;margin-top:3px;gap:4px} body.plate #scale i{flex-basis:60px;height:6px}
 </style></head><body>
 <div id="wrap">
  <h1>The DiSCo phantom in a virtual scanner</h1>
@@ -189,13 +192,14 @@
  const EL = 18 * Math.PI / 180, ce = Math.cos(EL), se = Math.sin(EL);
  const c3 = $('#c3'), x3 = c3.getContext('2d');
  function fit(c) { const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = Math.round((r.width || c.width) * dpr);
-   if (w > 0 && c.width !== w) { c.width = w; c.height = w; } }
+   const h = (PLATE && c === c3) ? Math.round(w * 0.8) : w;   // the plate trims the strands' empty band above and below
+   if (w > 0 && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } }
  const proj = (x, y, z, th, s, cx, cy) => { const ct = Math.cos(th), st = Math.sin(th), X = x * ct - y * st, Y = x * st + y * ct;
    return [cx + s * X, cy - s * (z * ce + Y * se)]; };
  let drawOps = 0;
  function draw3(th, acq) {
-   const W = c3.width, s = W / (N * (PLATE ? 1.42 : 1.85)), cx = W / 2, cy = W / 2 + W * (PLATE ? -0.03 : 0.02), ct = Math.cos(th), st = Math.sin(th);
-   x3.setTransform(1, 0, 0, 1, 0, 0); x3.globalCompositeOperation = 'source-over'; x3.fillStyle = '#07090f'; x3.fillRect(0, 0, W, W);
+   const W = c3.width, s = W / (N * (PLATE ? 1.42 : 1.85)), cx = W / 2, cy = PLATE ? c3.height / 2 - W * 0.01 : W / 2 + W * 0.02, ct = Math.cos(th), st = Math.sin(th);
+   x3.setTransform(1, 0, 0, 1, 0, 0); x3.globalCompositeOperation = 'source-over'; x3.fillStyle = '#07090f'; x3.fillRect(0, 0, W, c3.height);
    for (let i = 0; i < nP; i++) { const x = P[3*i], y = P[3*i+1], z = P[3*i+2], X = x * ct - y * st, Y = x * st + y * ct;
      SX[i] = cx + s * X; SY[i] = cy - s * (z * ce + Y * se); }
    x3.globalAlpha = 0.28; x3.lineWidth = Math.max(1, W / 800);
