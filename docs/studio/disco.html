@@ -279,7 +279,13 @@
      if (ab) notes.push(`b ${b}: ${BEYOND}${why(ab) ? ' (' + why(ab) + ')' : ''}.`); }
    for (const o of $('#tiers').querySelectorAll('button')) { const on = o.dataset.t ? !!S[o.dataset.t] : S.diff;
      o.classList.toggle('on', on); if (o.setAttribute) o.setAttribute('aria-pressed', String(on)); }
-   $('#bnote').textContent = notes.join(' '); }
+   $('#bnote').textContent = notes.join(' ');
+   tellHost(); }
+ // In plate mode inside a page (the journal's web edition), tell the page which effects are on, and take its clicks.
+ function tellHost() { if (!PLATE || window.parent === window) return;
+   try { window.parent.postMessage({ disco: 'tiers', R: S.R, C: S.C, F: S.F, diff: S.diff }, '*'); } catch (e) {} }
+ window.addEventListener('message', e => { const d = e.data || {}; if (!PLATE || d.disco !== 'toggle' || !'RCF'.includes(d.t) || d.t.length !== 1) return;
+   S[d.t] = !S[d.t]; render(); });
  function seg(id, attr, on) { const p = $(id); for (const b of p.querySelectorAll('button')) b.addEventListener('click', () => {
    if (b.disabled) return; on(b.dataset[attr]); render(); }); }
  seg('#acq', 'a', v => { S.acq = v; }); seg('#bval', 'b', v => { S.b = Number(v); });
