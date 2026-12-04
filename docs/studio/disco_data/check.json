@@ -1,0 +1,545 @@
+{
+ "tol": 0.001969503937007874,
+ "voxels": [
+  {
+   "combo": "r0c0f0",
+   "acq": "planar",
+   "b": 1000,
+   "angle_index": 18,
+   "slice": "yz",
+   "row": 35,
+   "col": 15,
+   "voxel_zyx": [
+    35,
+    15,
+    20
+   ],
+   "value": 0.6345212459564209
+  },
+  {
+   "combo": "r1c0f0",
+   "acq": "pgse",
+   "b": 1000,
+   "angle_index": 5,
+   "slice": "yz",
+   "row": 35,
+   "col": 13,
+   "voxel_zyx": [
+    35,
+    13,
+    20
+   ],
+   "value": 0.20992495119571686
+  },
+  {
+   "combo": "r0c1f0",
+   "acq": "ogse",
+   "b": 1000,
+   "angle_index": 11,
+   "slice": "yz",
+   "row": 17,
+   "col": 20,
+   "voxel_zyx": [
+    17,
+    20,
+    20
+   ],
+   "value": 0.6320638060569763
+  },
+  {
+   "combo": "r1c1f0",
+   "acq": "ogse",
+   "b": 1000,
+   "angle_index": 29,
+   "slice": "axial",
+   "row": 18,
+   "col": 28,
+   "voxel_zyx": [
+    20,
+    18,
+    28
+   ],
+   "value": 0.21047550439834595
+  },
+  {
+   "combo": "r0c0f1",
+   "acq": "planar",
+   "b": 3094,
+   "angle_index": 19,
+   "slice": "axial",
+   "row": 3,
+   "col": 19,
+   "voxel_zyx": [
+    20,
+    3,
+    19
+   ],
+   "value": 0.1502518504858017
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "spherical",
+   "b": 3094,
+   "angle_index": 27,
+   "slice": "yz",
+   "row": 21,
+   "col": 17,
+   "voxel_zyx": [
+    21,
+    17,
+    20
+   ],
+   "value": 0.13003093004226685
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "spherical",
+   "b": 1925,
+   "angle_index": 11,
+   "slice": "xz",
+   "row": 28,
+   "col": 25,
+   "voxel_zyx": [
+    28,
+    20,
+    25
+   ],
+   "value": 0.3343421220779419
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "pgse",
+   "b": 1925,
+   "angle_index": 10,
+   "slice": "axial",
+   "row": 20,
+   "col": 0,
+   "voxel_zyx": [
+    20,
+    20,
+    0
+   ],
+   "value": 0.12067408114671707
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "spherical",
+   "b": 1925,
+   "angle_index": 4,
+   "slice": "xz",
+   "row": 18,
+   "col": 1,
+   "voxel_zyx": [
+    18,
+    20,
+    1
+   ],
+   "value": 0.11451759189367294
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "ogse",
+   "b": 1000,
+   "angle_index": 7,
+   "slice": "xz",
+   "row": 13,
+   "col": 28,
+   "voxel_zyx": [
+    13,
+    20,
+    28
+   ],
+   "value": 0.20942938327789307
+  },
+  {
+   "combo": "r0c0f0",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 27,
+   "slice": "axial",
+   "row": 13,
+   "col": 30,
+   "voxel_zyx": [
+    20,
+    13,
+    30
+   ],
+   "value": 0.18753163516521454
+  },
+  {
+   "combo": "r1c1f0",
+   "acq": "s0",
+   "b": 0,
+   "angle_index": 0,
+   "slice": "xz",
+   "row": 7,
+   "col": 18,
+   "voxel_zyx": [
+    7,
+    20,
+    18
+   ],
+   "value": 0.34565868973731995
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "spherical",
+   "b": 1925,
+   "angle_index": 26,
+   "slice": "yz",
+   "row": 6,
+   "col": 16,
+   "voxel_zyx": [
+    6,
+    16,
+    20
+   ],
+   "value": 0.1558786928653717
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "spherical",
+   "b": 1925,
+   "angle_index": 10,
+   "slice": "xz",
+   "row": 34,
+   "col": 13,
+   "voxel_zyx": [
+    34,
+    20,
+    13
+   ],
+   "value": 0.12056446075439453
+  },
+  {
+   "combo": "r0c1f0",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 26,
+   "slice": "axial",
+   "row": 15,
+   "col": 18,
+   "voxel_zyx": [
+    20,
+    15,
+    18
+   ],
+   "value": 0.3389274477958679
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 15,
+   "slice": "xz",
+   "row": 14,
+   "col": 24,
+   "voxel_zyx": [
+    14,
+    20,
+    24
+   ],
+   "value": 0.2217874526977539
+  },
+  {
+   "combo": "r0c0f0",
+   "acq": "s0",
+   "b": 0,
+   "angle_index": 0,
+   "slice": "xz",
+   "row": 23,
+   "col": 39,
+   "voxel_zyx": [
+    23,
+    20,
+    39
+   ],
+   "value": 1.0
+  },
+  {
+   "combo": "r1c1f0",
+   "acq": "planar",
+   "b": 3094,
+   "angle_index": 27,
+   "slice": "xz",
+   "row": 23,
+   "col": 28,
+   "voxel_zyx": [
+    23,
+    20,
+    28
+   ],
+   "value": 0.09250030666589737
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 33,
+   "slice": "xz",
+   "row": 3,
+   "col": 9,
+   "voxel_zyx": [
+    3,
+    20,
+    9
+   ],
+   "value": 0.14806175231933594
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 19,
+   "slice": "yz",
+   "row": 18,
+   "col": 30,
+   "voxel_zyx": [
+    18,
+    30,
+    20
+   ],
+   "value": 0.20811662077903748
+  },
+  {
+   "combo": "r0c1f0",
+   "acq": "s0",
+   "b": 0,
+   "angle_index": 0,
+   "slice": "axial",
+   "row": 20,
+   "col": 5,
+   "voxel_zyx": [
+    20,
+    20,
+    5
+   ],
+   "value": 0.9999215006828308
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "pgse",
+   "b": 1925,
+   "angle_index": 27,
+   "slice": "yz",
+   "row": 10,
+   "col": 26,
+   "voxel_zyx": [
+    10,
+    26,
+    20
+   ],
+   "value": 0.11825188994407654
+  },
+  {
+   "combo": "r0c0f1",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 28,
+   "slice": "axial",
+   "row": 16,
+   "col": 16,
+   "voxel_zyx": [
+    20,
+    16,
+    16
+   ],
+   "value": 0.7215707302093506
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 20,
+   "slice": "xz",
+   "row": 25,
+   "col": 20,
+   "voxel_zyx": [
+    25,
+    20,
+    20
+   ],
+   "value": 0.6378053426742554
+  },
+  {
+   "combo": "r0c0f1",
+   "acq": "pgse",
+   "b": 1925,
+   "angle_index": 35,
+   "slice": "yz",
+   "row": 4,
+   "col": 18,
+   "voxel_zyx": [
+    4,
+    18,
+    20
+   ],
+   "value": 0.32560840249061584
+  },
+  {
+   "combo": "r1c0f0",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 19,
+   "slice": "yz",
+   "row": 5,
+   "col": 15,
+   "voxel_zyx": [
+    5,
+    15,
+    20
+   ],
+   "value": 0.08005153387784958
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "planar",
+   "b": 1000,
+   "angle_index": 27,
+   "slice": "yz",
+   "row": 31,
+   "col": 19,
+   "voxel_zyx": [
+    31,
+    19,
+    20
+   ],
+   "value": 0.23442333936691284
+  },
+  {
+   "combo": "r1c0f0",
+   "acq": "planar",
+   "b": 1000,
+   "angle_index": 19,
+   "slice": "yz",
+   "row": 15,
+   "col": 9,
+   "voxel_zyx": [
+    15,
+    9,
+    20
+   ],
+   "value": 0.2569902241230011
+  },
+  {
+   "combo": "r1c0f0",
+   "acq": "planar",
+   "b": 1000,
+   "angle_index": 17,
+   "slice": "axial",
+   "row": 11,
+   "col": 23,
+   "voxel_zyx": [
+    20,
+    11,
+    23
+   ],
+   "value": 0.2476663738489151
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "spherical",
+   "b": 1925,
+   "angle_index": 24,
+   "slice": "yz",
+   "row": 30,
+   "col": 12,
+   "voxel_zyx": [
+    30,
+    12,
+    20
+   ],
+   "value": 0.3105483651161194
+  },
+  {
+   "combo": "r1c1f1",
+   "acq": "pgse",
+   "b": 1000,
+   "angle_index": 11,
+   "slice": "xz",
+   "row": 23,
+   "col": 33,
+   "voxel_zyx": [
+    23,
+    20,
+    33
+   ],
+   "value": 0.24233275651931763
+  },
+  {
+   "combo": "r0c1f0",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 33,
+   "slice": "axial",
+   "row": 31,
+   "col": 34,
+   "voxel_zyx": [
+    20,
+    31,
+    34
+   ],
+   "value": 0.1626492142677307
+  },
+  {
+   "combo": "r1c0f1",
+   "acq": "pgse",
+   "b": 3094,
+   "angle_index": 9,
+   "slice": "yz",
+   "row": 17,
+   "col": 8,
+   "voxel_zyx": [
+    17,
+    8,
+    20
+   ],
+   "value": 0.098289854824543
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "planar",
+   "b": 3094,
+   "angle_index": 35,
+   "slice": "axial",
+   "row": 20,
+   "col": 20,
+   "voxel_zyx": [
+    20,
+    20,
+    20
+   ],
+   "value": 0.37900060415267944
+  },
+  {
+   "combo": "r1c0f0",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 0,
+   "slice": "yz",
+   "row": 24,
+   "col": 14,
+   "voxel_zyx": [
+    24,
+    14,
+    20
+   ],
+   "value": 0.25851860642433167
+  },
+  {
+   "combo": "r0c1f1",
+   "acq": "spherical",
+   "b": 1000,
+   "angle_index": 28,
+   "slice": "yz",
+   "row": 36,
+   "col": 16,
+   "voxel_zyx": [
+    36,
+    16,
+    20
+   ],
+   "value": 0.5747925043106079
+  }
+ ]
+}
