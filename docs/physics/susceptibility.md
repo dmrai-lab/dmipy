@@ -44,7 +44,7 @@ from dmipy_replay import Envelope, Tissue, sequences
 axon = ds.MyelinatedCylinder(inner_radius=2e-6, outer_radius=3e-6, orientation=(0, 0, 1),
                              compartments=ds.Compartments(extra=ds.Pool(D=1.7e-9), intra=ds.Pool(D=1.7e-9),
                                                           myelin=ds.Pool(D=0.0)))
-env = Envelope(name="docs", band_hz=400.0, G_max=0.08, B0_list=(3.0, 7.0), chi_max=2e-7, rho2_max=None,
+env = Envelope(name="docs", band_hz=400.0, G_max=0.08, B0_list=(7.0,), chi_max=2e-7, rho2_max=None,
                max_refocusing_pulses=1)                     # the field tier certified to 7 T and |chi| 2e-7
 pack = ds.build_replay_pack(ds.walk(axon.spec, 500, T_max=0.04, envelope=env, seed=0, require_gpu=False),
                             id="docs/myelinated-axon", license="CC-BY-4.0", citation="dmipy.org")
