@@ -15,4 +15,6 @@ compartments' T2 and T1 are the substrate's. The page integrates the Bloch equat
 the one place on this site where physics runs in JavaScript, and CI checks that integration
 against dmipy-replay's vector-Bloch propagator (`dmipy_replay.replay.bloch.replay_bloch`, the reference behind
 [`pack.replay_bloch`](../replay/bloch.md)) on the same positions and the same sequence
-(`tools/check_spin_studio.py`, agreement to 10⁻³).
+(`tools/check_spin_studio.py`, agreement to 10⁻³). The relaxation control is offered only where the installed
+dmipy-replay can take per-compartment relaxation as the propagator now does; on the released 0.2 line the build hides it
+and the page says so, and the check prints that relaxation was not checked.
