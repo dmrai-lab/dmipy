@@ -49,7 +49,8 @@
   <label>Excite flip (°) <input type="range" id="ex" min="30" max="120" step="5" value="90"><span class="v" id="exV"></span></label>
   <label>B1⁺ scale <input type="range" id="b1" min="0.3" max="1.2" step="0.05" value="1"><span class="v" id="b1V"></span></label>
   <label>Off-resonance (Hz) <input type="range" id="df" min="-80" max="80" step="5" value="0"><span class="v" id="dfV"></span></label>
-  <label>Relaxation <input type="checkbox" id="relax" checked></label>
+  <label id="relaxrow">Relaxation <input type="checkbox" id="relax" checked></label>
+  <div id="relaxnote" class="v" style="display:none">Relaxation is not offered in this build: the released dmipy-replay cannot yet check it against the engine.</div>
   <div class="row"><button class="act" id="play">▶ Replay</button><button class="sec" id="pause">Pause</button></div>
   <label>scrub <input type="range" id="scrub" min="0" max="100" step="1" value="0"><span class="v" id="tms"></span></label>
  </div>
@@ -120,6 +121,9 @@ function rfInc(M,flip,ax){const ux=Math.cos(ax),uy=Math.sin(ax),c=Math.cos(flip)
           -uy*s*x + ux*s*y + c*z ]; }
 
 // ---------- per-spin fine-grid positions (interp from coarse walk) ----------
+// set false at build time (tools/hooks.py) where the installed dmipy-replay cannot check relaxation
+const RELAX_PARITY = true;
+if(!RELAX_PARITY){el('relax').checked=false;el('relaxrow').style.display='none';el('relaxnote').style.display='block';}
 let SEQ, RFINE, MH;   // MH[frame][spin]=[Mx,My,Mz]
 function interpPos(n,dtf){ RFINE=spins.map(sp=>{const out=[];
  for(let i=0;i<n;i++){const tf=i*dtf, u=tf/WDT, k=Math.min(WNT-2,Math.floor(u)), w=Math.min(1,u-k);

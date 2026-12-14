@@ -17,11 +17,15 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
 from dmipy_replay import RFSchedule
 from dmipy_replay.replay.bloch import _bloch_timeline, replay_bloch
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spin_studio_relax import install_label, relax_parity_available
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "..", "docs", "studio", "bloch_pedagogy.html")
@@ -70,8 +74,17 @@ def main():
     r = np.array([s["r"] for s in g["spins"]], np.float64) * 1e-6      # (n_w, n_t, 3) metres
     comps = np.array([s["comp"] for s in g["spins"]])
     bad = 0
+    print(f"install: {install_label()}")
+    relax_ok = relax_parity_available()
+    if not relax_ok:
+        print("relax is UNAVAILABLE on this install: its propagator takes compartment labels, not the per-piece "
+              "occupancy; the studio hides the relaxation control here (tools/hooks.py). Settings with relax=True "
+              "are NOT checked against the engine; they run with relax=False instead.")
     for k, setting in enumerate(SETTINGS):
-        run = run_js(setting, f"/tmp/spin_studio_{k}.json")
+        if setting.get("relax", True) and not relax_ok:
+            print(f"[{k}] relax=True not checked (relax unavailable on this install); checking it with relax=False")
+            setting = dict(setting, relax=False)
+        run = run_js(setting, os.path.join(tempfile.gettempdir(), f"spin_studio_{k}.json"))
         G = np.asarray(run["G"], np.float64)                           # (n, 3) physical, fine grid
         M = np.asarray(run["M"])                                       # (n, n_w, 3)
         echo = run["echoes"][-1] if run["echoes"] else run["n"] - 1
@@ -87,6 +100,7 @@ def main():
         ok = gap < TOL
         bad += not ok
         print(f"[{k}] {run['label']}: page |Mxy| per comp {js.round(3)}  engine {en.round(3)}  max gap {gap:.3f} {'ok' if ok else 'MISMATCH'}")
+    print(f"relax parity: {'checked' if relax_ok else 'NOT checked (unavailable on this install)'}")
     print(f"{bad} setting(s) disagree (tolerance {TOL})")
     return bad
 
