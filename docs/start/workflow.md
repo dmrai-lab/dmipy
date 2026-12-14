@@ -82,7 +82,7 @@ from dmipy_replay.replay.columnar import open_columnar
 REV = "b06eb4179a99ef885af73de1ddfbc2f3c230de37"                      # the commit the demo serves
 r = open_columnar("hf://SubstrateCommons/disco-replay/disco", revision=REV)
 print(r.meta["id"], r.n_rows, "rows,", r.K, "bands,", r.grid.shape, "voxels")   # the header only
-print("certified floor:", r.certified, "| revision", r.src.revision[:8])
+print("certification:", r.meta["fidelity"]["certified"], "| revision", r.src.revision[:8])
 ```
 
 ## Then
