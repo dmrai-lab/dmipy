@@ -71,15 +71,18 @@ except ValueError as e:
 
 ## 5. A published pack, by reference
 
-A pack of [SubstrateCommons](https://huggingface.co/SubstrateCommons) opens on the Hub where it is, here a bundle of
-CACTUS axons. The plan says which bands an acquisition needs and how many bytes that is; the replay reads those
-ranges and no others. The bundle runs along its own x, and the pose turns it to the lab's z:
+A pack of [SubstrateCommons](https://huggingface.co/SubstrateCommons) opens on the Hub where it is: nothing is
+downloaded, and opening reads only the layout's header. Here the DiSCo replay pack (12,196 strands in a millimetre
+cube), pinned to the commit the [DiSCo demo](../studio/disco.md) serves. A view then reads only the rows and bands an
+acquisition names; [the DiSCo recipe](../replay/recipes/disco.md) replays it.
 
 ```python
-r = ReplayPack.open("hf://SubstrateCommons/cactus-axons/packs/cactus_bundle00000_100ms.rpk")
-print(r.id, r.n_walkers, "walkers")
-print(r.plan(seq))                                                     # the bands and the bytes before any read
-print(np.round(r.replay(seq, orientation=(0, 0, 1)), 3))               # the bundle's axis turned to z: across, along
+from dmipy_replay.replay.columnar import open_columnar
+
+REV = "b06eb4179a99ef885af73de1ddfbc2f3c230de37"                      # the commit the demo serves
+r = open_columnar("hf://SubstrateCommons/disco-replay/disco", revision=REV)
+print(r.meta["id"], r.n_rows, "rows,", r.K, "bands,", r.grid.shape, "voxels")   # the header only
+print("certified floor:", r.certified, "| revision", r.src.revision[:8])
 ```
 
 ## Then

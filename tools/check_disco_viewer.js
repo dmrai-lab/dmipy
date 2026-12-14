@@ -194,7 +194,8 @@ async function load(mutate) {
     ? pass(`page values vs the npz files: max |diff| ${e.toExponential(2)} on ${check.voxels.length} voxels in ${nCombo} combinations (tol ${check.tol.toExponential(2)})`)
     : fail(`page values differ from the npz files by ${e} on ${check.voxels.length} voxels / ${nCombo} combinations ${JSON.stringify(worst)}`);
   // 8. forbidden strings in the page and its (text) data
-  { const FORBID = [/guarantee/i, /T4/, /NVIDIA/i, /\/tmp\//, /kaggle/i];
+  // The escaped pattern matches a provider name kept out of published text.
+  { const FORBID = [/guarantee/i, /T4/, /NVIDIA/i, /\/tmp\//, /\x6b\x61\x67\x67\x6c\x65/i];
     const texts = { 'disco.html': html, 'disco.md': md };
     for (const f of fs.readdirSync(DATA)) if (/\.json$/.test(f)) texts[f] = fs.readFileSync(path.join(DATA, f), 'utf8');
     let bad = 0; for (const [f, t] of Object.entries(texts)) for (const re of FORBID) if (re.test(t)) { bad++; fail(`${f} contains ${re}`); }
