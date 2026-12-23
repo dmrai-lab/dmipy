@@ -23,10 +23,10 @@ requires-python = ">=3.10"
 # Published deps (NOT git+ — PyPI rejects direct references). dmipy-fit and dmipy-design already pull
 # dmipy-sim and dmipy-replay; all four are listed so `pip install dmipy` states the whole ecosystem explicitly.
 dependencies = [
-    "dmipy-sim>=3,<4",        # forward Monte-Carlo: walks the substrates and produces the replay packs
-    "dmipy-replay>=0.2,<0.3", # the replay-pack reader: the signal, the images, the acquisition object
-    "dmipy-fit>=3,<4",        # analytical inverse
-    "dmipy-design>=3,<4",     # sequence design (deliverable waveforms, Pulseq)
+    "dmipy-sim>=4,<5",        # forward Monte-Carlo: walks the substrates and produces the replay packs
+    "dmipy-replay>=0.4,<0.5", # the replay-pack reader: the signal, the images, the acquisition object
+    "dmipy-fit>=4,<5",        # analytical inverse
+    "dmipy-design>=4,<5",     # sequence design (deliverable waveforms, Pulseq)
 ]
 
 [project.optional-dependencies]
@@ -34,7 +34,7 @@ dependencies = [
 cuda12 = ["jax[cuda12]>=0.6.2", "jaxopt>=0.8"]
 cpu    = ["jax[cpu]>=0.6.2",    "jaxopt>=0.8"]
 # Tractography on FOD fields (not installed by default)
-tract  = ["dmipy-tract>=0.1,<0.2"]
+tract  = ["dmipy-tract>=0.2,<0.3"]
 # Build the dmipy.org documentation site
 docs = [
     "mkdocs-material>=9.5",

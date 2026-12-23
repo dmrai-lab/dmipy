@@ -9,12 +9,6 @@ One design (dmipy-design) is one acquisition object (dmipy-replay's ``ScannerSeq
 ``seq.b()``, dmipy-sim simulates it, and dmipy-fit wraps it as a scheme and fits the simulated signal.
 """
 import numpy as np
-import pytest
-
-pytest.importorskip("dmipy_design")
-pytest.importorskip("dmipy_replay")
-pytest.importorskip("dmipy_sim")
-pytest.importorskip("dmipy_fit")
 
 import dmipy_sim as ds
 from dmipy_design import ScannerLimits, design_waveform_now
