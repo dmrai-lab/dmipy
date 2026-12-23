@@ -40,7 +40,8 @@ exc  = B1Pulse.hard(flip_deg=90,  duration=1e-3, dt=1e-6)            # rectangul
 inv  = B1Pulse.hard(flip_deg=180, duration=1e-3, dt=1e-6)            # rectangular 180°
 sinc = B1Pulse.windowed_sinc(90, 2.56e-3, 1e-5, time_bw=4)           # slice-selective
 adia = B1Pulse.adiabatic_hs(6e-3, 1e-5, peak_b1=19e-6, mu=2.0)       # HS full passage
-comp = B1Pulse.composite([(90, 0), (180, 90), (90, 0)], dt=1e-5, peak_b1=15e-6)
+comp = B1Pulse.composite([(90, 0), (180, 90), (90, 0)], dt=1e-5, peak_b1=15e-6,
+                         flip_deg=180)                                 # the net flip: its axes differ
 bir4 = B1Pulse.bir4(flip_deg=180, duration=4e-3, dt=1e-5, peak_b1=19e-6)
 
 exc.peak_b1, exc.nominal_flip_deg                    # amplitude and area
