@@ -73,7 +73,9 @@ except ValueError as e:
 
 A pack of [SubstrateCommons](https://huggingface.co/SubstrateCommons) opens on the Hub where it is, here a bundle of
 CACTUS axons. The plan says which bands an acquisition needs and how many bytes that is; the replay reads those
-ranges and no others. The bundle runs along its own x, and the pose turns it to the lab's z:
+ranges and no others. The bundle runs along its own x, and the pose turns it to the lab's z. (This pack
+states its accuracy for the whole bundle and not per voxel. With dmipy-replay 0.3 or later, installed on its own, the
+reader opens such a pack only when told so: add `allow_uncertified=True`.)
 
 ```python
 r = ReplayPack.open("hf://SubstrateCommons/cactus-axons/packs/cactus_bundle00000_100ms.rpk")
