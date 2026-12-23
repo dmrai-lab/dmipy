@@ -24,6 +24,26 @@ that does the physics lives in the packages — contribute there:
 
 Keep the umbrella thin — no importable `dmipy` package; it only pins and installs the packages.
 
+## Rehearse a joint release
+
+Commit the release versions, dependency bounds and full source commits in
+[`rehearsal.toml`](rehearsal.toml). Run the workflow from the branch carrying that manifest.
+
+```bash
+gh workflow run rehearsal.yml --ref rehearsal/release
+```
+
+Use the optional `baseline` input with a previous rehearsal's commit to repeat
+the tests for changed packages and their dependents. Pushes to `rehearsal/**`
+compare the new manifest with the previous branch tip. Configure
+`REHEARSAL_GITHUB_GPU_RUNNER` with the label of a GitHub-hosted larger GPU
+runner to run the simulator's GPU tier. The workflow summary lists the test
+coverage and the wheel hashes.
+
+`newest.yml` checks the published index on a schedule, on this repository's
+release event, and when it receives a `package-released` repository dispatch
+from a sibling release.
+
 ## Contributor License Agreement
 
 dmipy is **dual-licensed** (AGPL-3.0 OR commercial), so we need an explicit relicensing grant

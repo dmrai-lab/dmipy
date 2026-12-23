@@ -10,12 +10,14 @@ page's blocks with the page's directory as the working directory (for examples t
 cached artefact next to them).
 
 Run:  python tools/run_snippets.py [docs/page.md ...]      (default: every page)
-Exit status is the number of pages that failed.
+Exit status is the number of pages that failed. Use --report to record each block's outcome.
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import importlib
+import json
 import os
 import re
 import sys
@@ -28,7 +30,7 @@ os.environ.setdefault("MPLBACKEND", "Agg")
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-FENCE = re.compile(r"^```python[^\n]*\n(.*?)^```", re.S | re.M)
+FENCE = re.compile(r"^```python[^\n]*\n(.*?)^```", re.DOTALL | re.MULTILINE)
 
 
 def blocks(page: Path):
@@ -80,12 +82,14 @@ def unresolved(name: str) -> str | None:
     return f"no module {parts[0]!r}"
 
 
-def run_page(page: Path) -> tuple[bool, float]:
+def run_page(page: Path, report: list[dict[str, str]]) -> tuple[bool, float]:
     ns = {"__name__": "__docs__", "__file__": str(page)}
     cwd = os.getcwd()
     t0 = time.time()
+    ok = True
     try:
         for line, src in blocks(page):
+            name = f"{page.relative_to(ROOT)}:{line}"
             first = src.lstrip().splitlines()[0] if src.strip() else ""
             if first.startswith("# docs: skip"):
                 bad = [(n, why) for n in dict.fromkeys(dmipy_names(src)) if (why := unresolved(n))]
@@ -93,32 +97,45 @@ def run_page(page: Path) -> tuple[bool, float]:
                     print(f"\n--- {page.relative_to(ROOT)} skipped block at line {line} names what does not resolve:")
                     for n, why in bad:
                         print(f"    {n}: {why}")
-                    return False, time.time() - t0
+                    report.append({"name": name, "outcome": "failed", "detail": str(bad)})
+                    ok = False
+                else:
+                    report.append({"name": name, "outcome": "skipped", "detail": first.removeprefix("# docs: skip").strip()})
                 continue
             if first.startswith("# docs: cwd"):
                 os.chdir(page.parent)
             try:
-                exec(compile(src, f"{page.relative_to(ROOT)}:{line}", "exec"), ns)
-            except Exception:
+                exec(compile(src, name, "exec"), ns)
+            except Exception as exc:
                 print(f"\n--- {page.relative_to(ROOT)} block at line {line} failed:")
                 traceback.print_exc(limit=6)
-                return False, time.time() - t0
-        return True, time.time() - t0
+                report.append({"name": name, "outcome": "failed", "detail": f"{type(exc).__name__}: {exc}"})
+                ok = False
+            else:
+                report.append({"name": name, "outcome": "passed", "detail": ""})
+        return ok, time.time() - t0
     finally:
         os.chdir(cwd)
 
 
 def main(argv):
-    pages = [Path(a).resolve() for a in argv] if argv else sorted(DOCS.rglob("*.md"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("pages", nargs="*", type=Path)
+    args = parser.parse_args(argv)
+    pages = [page.resolve() for page in args.pages] if args.pages else sorted(DOCS.rglob("*.md"))
     failed = 0
+    report: list[dict[str, str]] = []
     for page in pages:
         n = sum(1 for _ in blocks(page))
         if n == 0:
             continue
-        ok, dt = run_page(page)
+        ok, dt = run_page(page, report)
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {page.relative_to(ROOT)}  ({n} blocks, {dt:.1f}s)")
     print(f"\n{failed} page(s) failed")
+    if args.report:
+        args.report.write_text(json.dumps(report, indent=2) + "\n")
     return failed
 
 

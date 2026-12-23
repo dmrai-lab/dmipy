@@ -1,0 +1,79 @@
+# In release order. Commits must be full Git object IDs. Versions and dependency
+# bounds are stamped into the disposable wheel build checkout.
+# Test lanes are one Python 3.12 pass over each package's CI selections.
+[packages.dmipy-replay]
+repository = "dmrai-lab/dmipy-replay"
+commit = "1cab7eb5d082374045f3ad0b67c0016ccdfaf95e"
+version = "0.4.0"
+import = "dmipy_replay"
+bounds = {}
+test_extras = { dmipy-replay = "[test,pose,jax,torch]" }
+test_requirements = ["dipy"]
+torch_cpu = true
+test_paths = ["tests"]
+lanes = [{ name = "extras", args = ["tests"] }]
+
+[packages.dmipy-sim]
+repository = "dmrai-lab/dmipy-sim"
+commit = "647d4e0851d7cec306939842d273b775f109a590"
+version = "4.0.0"
+import = "dmipy_sim"
+bounds = { dmipy-replay = ">=0.4,<0.5", dmipy-fit = ">=4,<5" }
+test_extras = { dmipy-sim = "[dev,interop,examples,bank,pulseq,torch]", dmipy-replay = "[pose,jax]" }
+test_requirements = ["jax==0.10.2", "jaxlib==0.10.2", "numpy==2.4.6"]
+reference_commits = { fixed-step = "2a9e4e2531e8cb9386b4d169067634d1206d9bf8" }
+torch_cpu = true
+test_paths = ["tests"]
+lanes = [
+  { name = "cpu", group_script = "tools/ci_groups.py", groups = 8, args = ["-m", "not gpu", "-k", "not test_recorded_bits"] },
+  { name = "recorded-bits", args = ["tests/geometry/test_mixed_myelinated_plain_cell.py", "tests/test_trial_record.py", "tests/test_fixed_step_read_calibration.py", "-k", "test_recorded_bits"], reference = "fixed-step", env = { DMIPY_SIM_RECORDED_BITS = "1" }, require_pass = true },
+  { name = "gpu", args = ["tests", "-m", "gpu"], gpu = true },
+]
+
+[packages.dmipy-fit]
+repository = "dmrai-lab/dmipy-fit"
+commit = "703f533bd2e54891ecde840f2c9c083e9247efd2"
+version = "4.0.0"
+import = "dmipy_fit"
+bounds = { dmipy-replay = ">=0.4,<0.5", dmipy-sim = ">=4,<5" }
+test_extras = { dmipy-fit = "[jax,speed,data,hub,legacy,oracle,torch]", dmipy-sim = "[dev,pulseq]" }
+test_requirements = ["matplotlib"]
+torch_cpu = true
+test_paths = ["dmipy_fit", "tests"]
+lanes = [
+  { name = "fast", args = ["dmipy_fit", "tests", "-m", "not slow"] },
+  { name = "slow", args = ["dmipy_fit", "tests", "-m", "slow"] },
+]
+
+[packages.dmipy-design]
+repository = "dmrai-lab/dmipy-design"
+commit = "1738dbcf78cab67857f9f1c211dd8a61a1d9fb8e"
+version = "4.0.0"
+import = "dmipy_design"
+bounds = { dmipy-replay = ">=0.4,<0.5", dmipy-sim = ">=4,<5", dmipy-fit = ">=4,<5" }
+test_extras = { dmipy-design = "[dev,pulseq,interop]", dmipy-fit = "[jax,oracle]" }
+test_paths = ["tests"]
+lanes = [
+  { name = "core", args = ["tests", "-m", "not bandwidth_invariance", "--ignore=tests/test_pulseq_export.py", "--ignore=tests/test_interop.py"] },
+  { name = "bandwidth", args = ["tests", "-m", "bandwidth_invariance", "--ignore=tests/test_pulseq_export.py", "--ignore=tests/test_interop.py"] },
+  { name = "pulseq", args = ["tests/test_pulseq_export.py"] },
+  { name = "interop", args = ["--require-test-pass", "tests/test_interop.py"] },
+]
+
+[packages.dmipy-tract]
+repository = "dmrai-lab/dmipy-tract"
+# Fill in the full main commit, its declared bounds and its CI test selections.
+commit = ""
+version = "0.2.0"
+import = "dmipy_tract"
+bounds = {}
+
+[packages.dmipy]
+repository = "dmrai-lab/dmipy"
+commit = "2f5f1ca365f919c5af82331a6cc6aa1a381f8b18"
+version = "4.0.0"
+import = "" # Metadata-only umbrella distribution.
+bounds = { dmipy-replay = ">=0.4,<0.5", dmipy-sim = ">=4,<5", dmipy-fit = ">=4,<5", dmipy-design = ">=4,<5", dmipy-tract = ">=0.2,<0.3" }
+test_extras = { dmipy = "[test,tract]" }
+test_paths = ["tests"]
+lanes = [{ name = "integration", args = ["tests"] }]
