@@ -136,3 +136,19 @@ def test_published_resolution_fails_on_unresolvable_package(recorded):
     assert rehearsal.audit_published(
         ["example-package"], answer["latest"], {"example-package": ({}, answer["error"])}
     ) == [("example-package", "example-package", "install failed: " + answer["error"])]
+
+
+def test_every_action_is_pinned_to_a_full_commit():
+    """A commit of one character too many reads like a pin and GitHub refuses the whole workflow."""
+    import re
+
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        for line in path.read_text().splitlines():
+            if match := re.search(r"uses:\s*\S+@([0-9a-f]{12,})", line):
+                assert len(match[1]) == 40, f"{path.name}: {line.strip()}"
+
+
+def test_the_manifest_states_every_package_whole():
+    manifest = tomllib.loads((ROOT / "rehearsal.toml").read_text())["packages"]
+    for name, row in manifest.items():
+        assert len(row["commit"]) == 40 and row["version"] and row["lanes"], name

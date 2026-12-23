@@ -3,7 +3,7 @@
 # Test lanes are one Python 3.12 pass over each package's CI selections.
 [packages.dmipy-replay]
 repository = "dmrai-lab/dmipy-replay"
-commit = "1cab7eb5d082374045f3ad0b67c0016ccdfaf95e"
+commit = "62481bf4b500f70c43fcbe948d1262af1061eb93"
 version = "0.4.0"
 import = "dmipy_replay"
 bounds = {}
@@ -62,11 +62,17 @@ lanes = [
 
 [packages.dmipy-tract]
 repository = "dmrai-lab/dmipy-tract"
-# Fill in the full main commit, its declared bounds and its CI test selections.
-commit = ""
+commit = "3f5a3f11c7088807f225f118088e2f60a9285a2a"
 version = "0.2.0"
 import = "dmipy_tract"
-bounds = {}
+bounds = { dmipy-replay = ">=0.4,<0.5", dmipy-sim = ">=4,<5", dmipy-fit = ">=4,<5" }
+test_extras = { dmipy-tract = "[test,torch,acceptance]" }
+torch_cpu = true
+test_paths = ["tests"]
+lanes = [
+  { name = "fast", args = ["tests", "-m", "not slow"] },
+  { name = "slow", args = ["tests", "-m", "slow"] },
+]
 
 [packages.dmipy]
 repository = "dmrai-lab/dmipy"
