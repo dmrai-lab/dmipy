@@ -76,6 +76,7 @@ CACTUS axons. The plan says which bands an acquisition needs and how many bytes 
 ranges and no others. The bundle runs along its own x, and the pose turns it to the lab's z:
 
 ```python
+# docs: skip  (requires ranged reads from a public Hub pack)
 r = ReplayPack.open("hf://SubstrateCommons/cactus-axons/packs/cactus_bundle00000_100ms.rpk")
 print(r.id, r.n_walkers, "walkers")
 print(r.plan(seq))                                                     # the bands and the bytes before any read

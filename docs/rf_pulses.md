@@ -40,7 +40,7 @@ exc  = B1Pulse.hard(flip_deg=90,  duration=1e-3, dt=1e-6)            # rectangul
 inv  = B1Pulse.hard(flip_deg=180, duration=1e-3, dt=1e-6)            # rectangular 180°
 sinc = B1Pulse.windowed_sinc(90, 2.56e-3, 1e-5, time_bw=4)           # slice-selective
 adia = B1Pulse.adiabatic_hs(6e-3, 1e-5, peak_b1=19e-6, mu=2.0)       # HS full passage
-comp = B1Pulse.composite([(90, 0), (180, 90), (90, 0)], dt=1e-5, peak_b1=15e-6)
+comp = B1Pulse.composite([(90, 0), (180, 90), (90, 0)], dt=1e-5, peak_b1=15e-6, flip_deg=180)
 bir4 = B1Pulse.bir4(flip_deg=180, duration=4e-3, dt=1e-5, peak_b1=19e-6)
 
 exc.peak_b1, exc.nominal_flip_deg                    # amplitude and area
@@ -57,7 +57,7 @@ on any pack (here a free-water walk as long as the sequence):
 import dmipy_sim as ds
 
 ev  = dr.RFEvent(seq.rf.refocus_time, adia.nominal_flip_deg, "refocus",      # the label carries the role;
-                 axis_deg=90.0, duration_s=adia.duration, envelope=adia)     # the flip is the envelope's area
+                 axis_deg=90.0, duration_s=adia.duration, envelope=adia)     # the flip is the nominal design flip
 fin = dr.ScannerSequence(G=seq.G, dt=seq.dt, rf=dr.RFSchedule((seq.rf[0], ev)), readout=seq.readout,
                          timing=seq.timing, encoding=seq.encoding, family=seq.family)
 walk = ds.walk(ds.FreeDiffusion(), 1_000, T_max=float(seq.T), envelope=dr.envelope_of("prisma"),
