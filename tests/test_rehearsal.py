@@ -152,3 +152,8 @@ def test_the_manifest_states_every_package_whole():
     manifest = tomllib.loads((ROOT / "rehearsal.toml").read_text())["packages"]
     for name, row in manifest.items():
         assert len(row["commit"]) == 40 and row["version"] and row["lanes"], name
+
+
+def test_tests_start_in_the_packages_own_import_mode():
+    """Under importlib a test module cannot import its folder's conftest, as three packages' tests do."""
+    assert "import-mode" not in (ROOT / "tools/rehearsal.py").read_text()

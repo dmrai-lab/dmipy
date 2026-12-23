@@ -449,6 +449,7 @@ def exercise(name, row, wheels, out, gpu_runner=False):
             tar.extractall(work, filter="data")
         if run("git", "rev-parse", "HEAD", cwd=source, capture=True).stdout.strip() != row["commit"]:
             raise ValueError(f"{name}: test checkout does not match the wheel commit")
+        (Path(work) / "pytest").mkdir()
         python = new_python(Path(work) / "venv")
         tracked = run("git", "ls-files", "-z", "--", "*.ipynb", cwd=source, capture=True).stdout.split("\0")
         notebooks = [path for path in tracked if path]
@@ -461,10 +462,12 @@ def exercise(name, row, wheels, out, gpu_runner=False):
         index = next(iter(wheels.values())).parent / "index"
         offline = {"PIP_NO_INDEX": "1", "PIP_FIND_LINKS": str(index)}
 
+        # The import mode stays the package's own, as in its CI: a test module may import its folder's conftest. That the
+        # packages themselves come from the wheels is the business of pin_checkout_imports, not of the mode.
         def pytest_run(label, flags, env=CPU):
             result = out / f"{label}.json"
             executed = run(python, "-I", SCRIPT, "_pytest", result, "--",
-                           "-q", "-rs", "--import-mode=importlib", "-p", "no:cacheprovider",
+                           "-q", "-rs", "-p", "no:cacheprovider",
                            "--basetemp", Path(work) / "pytest" / label, *flags,
                            cwd=source, env={**env, **offline}, check=False)
             if executed.returncode:
