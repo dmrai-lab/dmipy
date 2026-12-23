@@ -73,7 +73,7 @@ two separate reasons: it drops the `ew` weights (the relaxation and contact term
 tissue on this page), and it takes the real part where the signal is the modulus. Weight the walkers first and
 what is left is the quadrature the ensemble carries, `sqrt(c^2 + s^2) - c`: zero at b = 0 and growing with the
 phase spread -- 6.8e-4 and 1.1e-4 on this page's two measurements, and 3.1e-3 at b = 13,190 s/mm^2 on
-`parity-fixtures/mcdc-0.2-32.0` against that pack's codec error of 4.8e-5 (dmipy-sim#484).
+a pack of one undulating axon, against that pack's codec error of 4.8e-5 (dmipy-sim#484).
 
 ```python
 _, ew2, phi = pack.walker_phases(seq, tissue=wm)
