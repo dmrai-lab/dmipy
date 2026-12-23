@@ -10,7 +10,8 @@ echo — is derived from that schedule. The forward has no intent: it plays what
 import dmipy_replay as dr
 
 seq = dr.pgse([[1, 0, 0]], 0.010, 0.030, bvalues=[1e9],
-              timing=dr.SequenceTiming(t_excite=3e-3, t_refocus=6e-3, t_readout_pre_echo=14e-3))
+              timing=dr.SequenceTiming(t_excite=3e-3, t_refocus=6e-3, t_readout_pre_echo=14e-3,
+                                       t_prep=1.5e-3))      # half the excitation: the pulse begins at 0
 [(e.label, round(e.t_s * 1e3, 1), e.flip_deg, e.duration_s) for e in seq.rf]   # a 90 and a 180, finite
 seq.rf.refocus_time                     # follows the labelled refocusing pulse
 stim = dr.pgste([[1, 0, 0]], 0.006, 0.040, bvalues=[1e9])
