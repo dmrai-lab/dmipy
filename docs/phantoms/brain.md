@@ -137,6 +137,9 @@ fod_fit = MultiCompartmentSphericalHarmonicsModel(models=[tr2]).fit(scheme, S, s
   `exp(-bD) exp(-TE/T2)` at any field. A gradient echo keeps the static
   dephasing a spin echo refocuses, which pushes the closed form's band, and the table's memory, past
   what a demo should carry, so it is not offered here.
+- **The white-matter bundle is a box, not endless tissue.** It ends in reflecting faces 30 µm apart. By themselves they slow
+  free water along the axons by about a fifth at 10 ms and two fifths at 40 ms. Do not read it as white matter where
+  diffusion along the fibres matters.
 - **Not here:** transmit and bias fields (the Bloch route), surface relaxivity (the packs carry the tier; the page replays it at zero), T2 beyond the catalogued per-tissue values at 3 T,
   exchange, and other sequence families. The old brain-slice Bloch studio, which this page
   supersedes, hand-coded its susceptibility as an off-resonance formula; nothing here is hand-coded.
