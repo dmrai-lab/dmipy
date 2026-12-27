@@ -239,7 +239,7 @@ def main(frames_dir, tck_path, out=OUT):
         strands=dict(file="strands.bin", n=int(len(simp)), n_points=int(len(pts)), of=len(strands),
                      coord_scale=COORD_SCALE, rdp_tol_vox=RDP_TOL, seed=0, source_sha256=sha256(tck_path),
                      source="https://huggingface.co/datasets/SubstrateCommons/disco-replay/resolve/"
-                            "8983a965504f99abbdb3d36382afea55cfd2350d/substrate/DiSCo_Strands_Trajectories.tck",
+                            "06f74c83161021448fab2a4550e984441359a3f0/substrate/DiSCo_Strands_Trajectories.tck",
                      credit="Rafael-Patino et al., The Diffusion-Simulated Connectivity (DiSCo) dataset, "
                             "Data in Brief 38 (2021) 107429, CC BY 4.0"),
         space="https://huggingface.co/spaces/rfick/disco-replay",
